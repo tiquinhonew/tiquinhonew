@@ -116,28 +116,28 @@ export function CustomWidget({
 }
 ```
 
-### 5. Create Component Showcase
+### 5. Create Rich Component Showcase
 
-Add to `/app/styleguide/components/[component-name]/page.tsx`:
+Add to `/app/styleguide/components/[component-name]/page.tsx`. The goal is to create a comprehensive, easy-to-understand guide for other developers.
 
-- All variants side by side (sizes, colors, styles)
-- All states (default, hover, focus, disabled, loading)
-- Dark mode preview (toggle between light/dark)
-- Interactive demo with prop controls
-- Code examples for common use cases
+A good showcase page includes:
 
-Use examples from shadcn MCP (`get_item_examples_from_registries`) as reference.
+- **Usage Block:** A clear, copy-pasteable code block showing how to import and use the component in its most basic form.
+- **Multiple Examples:**
+  - **Basic:** The simplest possible implementation.
+  - **Variants:** Show all visual variants (e.g., `default`, `destructive`, `outline` for a `Button`).
+  - **States:** Display all interaction states (default, hover, focus, disabled).
+  - **Complex Use Cases:** Show the component combined with others (e.g., a `Table` with `Badges`, an `Input` with a `Button`).
+- **Component Reference / API:**
+  - A section that lists the main component and its sub-components (e.g., `<Table>`, `<TableHeader>`, `<TableBody>`).
+  - Briefly describe the purpose of each part.
+- **Props Table (Optional but Recommended):** A table listing all available props, their types, default values, and a description.
+- **Accessibility Notes:** Mention key aspects of accessibility, like keyboard navigation and required ARIA attributes.
+- **Dark Mode Preview:** Ensure all examples work correctly in both light and dark modes. The styleguide layout should provide the theme toggle.
 
-### 6. Document Usage
+Use examples from the official shadcn/ui documentation as a reference and inspiration.
 
-Include in the showcase page:
-- Import statement
-- Basic usage example
-- All available props with types and defaults
-- Variant examples with code
-- Accessibility notes (keyboard navigation, ARIA attributes)
-
-### 7. Update Styleguide Navigation
+### 6. Update Styleguide Navigation
 
 Add the new component to `/app/styleguide/navigation.ts`:
 
