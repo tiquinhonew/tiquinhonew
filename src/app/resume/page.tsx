@@ -358,14 +358,16 @@ export default function ResumePage() {
                 <ProjectCard 
                   title="Impostor Game"
                   category={t.projects.impostorCategory}
-                  image="/projects/impostor-game.gif"
+                  image="/projects/impostor-game.png"
+                  hoverImage="/projects/impostor-game.gif"
                   href="https://impostor-game.app.purplebit.com.br/"
                   description={t.projects.impostor}
                 />
                 <ProjectCard 
                   title="FinFamily"
                   category={t.projects.finfamilyCategory}
-                  image="/projects/finances-app.gif"
+                  image="/projects/finances-app.png"
+                  hoverImage="/projects/finances-app.gif"
                   href="https://finances.app.purplebit.com.br/"
                   description={t.projects.finfamily}
                 />
@@ -471,7 +473,7 @@ export default function ResumePage() {
         </div>
 
         {/* FOOTER */}
-        <footer className="mt-8 border-t border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900 py-3">
+        <footer className="mt-10 border-t border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900 py-10">
           <div className="max-w-6xl mx-auto px-6 flex flex-col items-center justify-center gap-1 text-sm text-neutral-500 text-center">
             <p>© {new Date().getFullYear()} Douglas Moraes. All rights reserved.</p>
             <p className="text-green-600 dark:text-green-500/80 font-mono text-xs">{t.footer}</p>
@@ -512,11 +514,12 @@ function ExperienceItem({ role, company, date, children, current }: any) {
   )
 }
 
-function ProjectCard({ title, category, image, href, description, imageFit = "cover" }: any) {
+function ProjectCard({ title, category, image, hoverImage, href, description, imageFit = "cover" }: any) {
   const Content = (
     <Card className="h-full bg-white dark:bg-neutral-900/30 border-neutral-200 dark:border-neutral-800 hover:border-green-500/50 transition-colors group overflow-hidden flex flex-col shadow-sm dark:shadow-none">
        {image ? (
          <div className="relative h-48 w-full bg-neutral-100 dark:bg-neutral-950 overflow-hidden">
+            {/* Static Image */}
             <Image 
               src={image} 
               alt={title} 
@@ -525,8 +528,22 @@ function ProjectCard({ title, category, image, href, description, imageFit = "co
                 imageFit === "contain" ? "object-contain p-6" : "object-cover"
               }`}
             />
+            
+            {/* Hover GIF */}
+            {hoverImage && (
+              <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10 bg-white dark:bg-neutral-950">
+                <Image 
+                  src={hoverImage} 
+                  alt={`${title} preview`} 
+                  fill 
+                  className="object-cover"
+                  unoptimized
+                />
+              </div>
+            )}
+
             {/* Badge Overlay */}
-            <div className="absolute top-3 right-3 bg-white/90 dark:bg-neutral-900/80 backdrop-blur-sm border border-neutral-200 dark:border-neutral-700 p-2 rounded-lg text-green-600 dark:text-green-500 shadow-lg group-hover:bg-green-500 group-hover:text-black transition-colors duration-300">
+            <div className="absolute top-3 right-3 bg-white/90 dark:bg-neutral-900/80 backdrop-blur-sm border border-neutral-200 dark:border-neutral-700 p-2 rounded-lg text-green-600 dark:text-green-500 shadow-lg group-hover:bg-green-500 group-hover:text-black transition-colors duration-300 z-20">
                <Code className="h-5 w-5" />
             </div>
          </div>
