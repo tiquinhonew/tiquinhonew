@@ -76,7 +76,7 @@ export const translations = {
   },
   en: {
     role: "Senior Backend Developer",
-    intro: "Senior Backend Developer specialized in building robust APIs, microservices, and scalable architectures with Java, Spring Boot, and AWS.",
+    intro: "Senior Backend Developer specialized in robust APIs, microservices, and scalable architectures with Java, Spring Boot, and AWS.",
     downloadCv: "Download PDF",
     sections: {
       about: "About Me",
