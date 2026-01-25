@@ -1,7 +1,7 @@
 # 🚀 Douglas Moraes - Portfolio
 
 <div align="center">
-  <img src="public/profile.png" alt="Douglas Moraes" width="150" style="border-radius: 50%; border: 3px solid #16a34a;" />
+  <img src="public/profile-circle.png" alt="Douglas Moraes" width="150" />
   <br />
   <h3>Software Engineering Specialist | Java | Spring Boot | AWS</h3>
   
