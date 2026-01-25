@@ -61,8 +61,8 @@ Follow these steps to run the project locally on your machine.
 
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com/tiquinhonew/portifolio-douglas.git
-   cd portifolio-douglas
+   git clone https://github.com/tiquinhonew/tiquinhonew.git
+   cd tiquinhonew
    ```
 
 2. **Install dependencies:**
