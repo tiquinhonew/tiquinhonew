@@ -19,7 +19,13 @@ import {
   Download,
   Github,
   Twitter,
-  Linkedin
+  Linkedin,
+  Cpu,
+  Sparkles,
+  Terminal,
+  Rocket,
+  Gamepad2,
+  Wallet
 } from "lucide-react"
 import Image from "next/image"
 
@@ -35,12 +41,13 @@ const translations = {
       projects: "Projetos em Destaque",
       experience: "Experiência",
       techStack: "Tech Stack",
+      softSkills: "Soft Skills",
       education: "Educação",
       languages: "Idiomas",
       contact: "Contato"
     },
     aboutText: [
-      "Minha jornada com a tecnologia começou cedo, mas foi durante a graduação em Redes de Computadores que uma aula de programação desmistificou o desenvolvimento de software para mim. O que antes parecia um desafio intransponível, revelou-se um campo fascinante e acessível.",
+      "Minha jornada com a tecnologia começou cedo, mas foi durante a graduação em Redes de Computadores que uma aula de programação, com seus códigos básicos para comunicação entre redes, desmistificou o desenvolvimento de software para mim. O que antes parecia um desafio intransponível, revelou-se um campo fascinante e acessível. Essa descoberta consolidou minha paixão por engenharia de software, arquitetura de soluções e o desenvolvimento de APIs robustas.",
       "Sou um entusiasta do aprendizado contínuo, mantendo-me atualizado através de cursos focados em programação e buscando certificações, como as da AWS. Acredito firmemente que a simplicidade leva à robustez no código, e vejo a inteligência artificial como a chave para a próxima fase da evolução tecnológica."
     ],
     experience: [
@@ -48,21 +55,39 @@ const translations = {
         role: "Software Engineering Specialist",
         company: "Quod",
         date: "2025 - Atual",
-        desc: "Iniciando um novo capítulo como Especialista, focado em soluções inovadoras e integração de tecnologias de ponta. Onboarding e imersão na cultura e tech stack da empresa."
+        desc: [
+          "Iniciando um novo capítulo como Software Engineering Specialist, focado em soluções inovadoras.",
+          "Imersão na cultura, tecnologias e metodologias da empresa através de um processo de onboarding de excelência."
+        ],
+        duration: "10 meses"
       },
       {
         role: "Senior Software Engineer",
         company: "PicPay",
         date: "2024 - 2025",
-        desc: "Liderança técnica em squads comerciais. Arquitetura de microsserviços Event-Driven com Kafka. Infraestrutura AWS e CI/CD com Kubernetes/ArgoCD."
+        desc: [
+          "Liderança técnica no desenvolvimento de soluções backend para clientes PF com Java e Spring Boot.",
+          "Concepção de arquiteturas de microsserviços e sistemas Event-Driven (Apache Kafka) focados em escalabilidade.",
+          "Experiência com bancos de dados relacionais (MySQL, PostgreSQL) e NoSQL (MongoDB).",
+          "Aplicação de padrões como Layered, Hexagonal e Clean Architecture.",
+          "Gestão de infraestrutura AWS (EKS, EC2, IAM, S3, RDS) e Kubernetes com CI/CD via ArgoCD."
+        ],
+        duration: "1 ano e 5 meses"
       },
       {
         role: "Full Stack Software Engineer",
         company: "Banco Original",
         date: "2015 - 2023",
-        desc: "Ciclo completo de produtos digitais: Mobile Banking (Android/iOS), Internet Banking (Angular) e Backend Middleware. Desenvolvimento de soluções críticas para o setor financeiro."
+        desc: [
+          "Atuação no ciclo completo de desenvolvimento de produtos digitais como Full Stack.",
+          "Desenvolvimento Mobile (Android/Java, iOS/Swift, Híbrido/Ionic) e Internet Banking (Angular).",
+          "Backend com IBM Worklight e Rhino-JS.",
+          "Otimização de performance e acessibilidade em soluções web para milhões de usuários."
+        ],
+        duration: "8 anos e 9 meses"
       }
     ],
+    softSkills: ["Proatividade", "Comunicação", "Autogerenciamento", "Organização"],
     projects: {
       impostor: "Um jogo de estratégia, blefe e dedução para jogar com seus amigos. Dê dicas sutis, analise o comportamento do grupo e tome cuidado para não ser o próximo acusado!",
       finfamily: "O FinFamily ajuda famílias a organizarem seus gastos, planejarem o futuro e manterem a transparência total sobre as finanças de casa.",
@@ -72,14 +97,14 @@ const translations = {
       finfamilyCategory: "Sistema de Planejamento"
     },
     education: [
-      { degree: "Análise de Sistemas", school: "FIAP", date: "2015-2017" },
+      { degree: "Análise e Desenvolvimento de Sistemas", school: "FIAP", date: "2015-2017" },
       { degree: "Redes de Computadores", school: "Senac", date: "2011-2013" }
     ],
-    languagesList: {
-      pt: "Nativo",
-      en: "Avançado",
-      es: "Intermediário"
-    },
+    languagesList: [
+      { code: "pt", name: "Português", score: 10 },
+      { code: "en", name: "Inglês", score: 3.5 },
+      { code: "es", name: "Espanhol", score: 5.5 }
+    ],
     footer: "Desenvolvido com apoio da IA Gemini"
   },
   en: {
@@ -91,34 +116,53 @@ const translations = {
       projects: "Featured Projects",
       experience: "Experience",
       techStack: "Tech Stack",
+      softSkills: "Soft Skills",
       education: "Education",
       languages: "Languages",
       contact: "Contact"
     },
     aboutText: [
-      "My journey with technology started early, but it was during my graduation in Computer Networks that a programming class demystified software development for me. What once seemed like an insurmountable challenge turned out to be a fascinating and accessible field.",
-      "I am an enthusiast of continuous learning, keeping myself updated through programming-focused courses and seeking certifications, such as AWS. I firmly believe that simplicity leads to robustness in code, and I see artificial intelligence as the key to the next phase of technological evolution."
+      "My journey with technology started early, but it was during my degree in Computer Networks that a programming class, with its basic codes for network communication, demystified software development for me. What once seemed like an insurmountable challenge turned into a fascinating and accessible field. This discovery consolidated my passion for software engineering, solution architecture, and the development of robust APIs.",
+      "I am an enthusiast of continuous learning, keeping myself updated through programming-focused courses and pursuing certifications, such as those from AWS. I firmly believe that simplicity leads to robustness in code, and I see artificial intelligence as the key to the next phase of technological evolution."
     ],
     experience: [
       {
         role: "Software Engineering Specialist",
         company: "Quod",
         date: "2025 - Present",
-        desc: "Starting a new chapter as a Specialist, focused on innovative solutions and integrating cutting-edge technologies. Onboarding and immersion in the company's culture and tech stack."
+        desc: [
+          "Starting a new chapter as a Software Engineering Specialist, focused on innovative solutions.",
+          "Immersion in the company's culture, technologies, and methodologies through an excellent onboarding process."
+        ],
+        duration: "10 months"
       },
       {
         role: "Senior Software Engineer",
         company: "PicPay",
         date: "2024 - 2025",
-        desc: "Technical leadership in commercial squads. Event-Driven microservices architecture with Kafka. AWS infrastructure and CI/CD with Kubernetes/ArgoCD."
+        desc: [
+          "Technical leadership in backend solutions for individual clients using Java and Spring Boot.",
+          "Design of microservices architectures and Event-Driven systems (Apache Kafka) focusing on scalability.",
+          "Experience with relational (MySQL, PostgreSQL) and NoSQL (MongoDB) databases.",
+          "Application of patterns such as Layered, Hexagonal, and Clean Architecture.",
+          "AWS infrastructure management (EKS, EC2, IAM, S3, RDS) and Kubernetes with CI/CD via ArgoCD."
+        ],
+        duration: "1 year and 5 months"
       },
       {
         role: "Full Stack Software Engineer",
         company: "Banco Original",
         date: "2015 - 2023",
-        desc: "Full cycle of digital products: Mobile Banking (Android/iOS), Internet Banking (Angular), and Backend Middleware. Development of critical solutions for the financial sector."
+        desc: [
+          "Involvement in the complete digital product development cycle as Full Stack.",
+          "Mobile Development (Android/Java, iOS/Swift, Hybrid/Ionic) and Internet Banking (Angular).",
+          "Backend with IBM Worklight and Rhino-JS.",
+          "Performance optimization and accessibility in web solutions for millions of users."
+        ],
+        duration: "8 years and 9 months"
       }
     ],
+    softSkills: ["Proactivity", "Communication", "Self-Management", "Organization"],
     projects: {
       impostor: "A strategy game of bluff and deduction to play with friends. Give subtle hints, analyze group behavior, and be careful not to be the next accused!",
       finfamily: "FinFamily helps families organize expenses, plan the future, and maintain total transparency over household finances.",
@@ -128,14 +172,14 @@ const translations = {
       finfamilyCategory: "Planning System"
     },
     education: [
-      { degree: "Systems Analysis", school: "FIAP", date: "2015-2017" },
+      { degree: "Analysis and Systems Development", school: "FIAP", date: "2015-2017" },
       { degree: "Computer Networks", school: "Senac", date: "2011-2013" }
     ],
-    languagesList: {
-      pt: "Native",
-      en: "Advanced",
-      es: "Intermediate"
-    },
+    languagesList: [
+      { code: "pt", name: "English", score: 10 },
+      { code: "en", name: "English", score: 3.5 },
+      { code: "es", name: "Spanish", score: 5.5 }
+    ],
     footer: "Developed with Gemini AI support"
   },
   es: {
@@ -147,34 +191,53 @@ const translations = {
       projects: "Proyectos Destacados",
       experience: "Experiencia",
       techStack: "Tech Stack",
+      softSkills: "Habilidades Blandas",
       education: "Educación",
       languages: "Idiomas",
       contact: "Contacto"
     },
     aboutText: [
-      "Mi viaje con la tecnología comenzó temprano, pero fue durante mi graduación en Redes de Computadoras que una clase de programación desmitificó el desarrollo de software para mí. Lo que antes parecía un desafío insuperable, resultó ser un campo fascinante y accesible.",
-      "Soy un entusiasta del aprendizaje continuo, manteniéndome actualizado a través de cursos enfocados en programación y buscando certificaciones, como las de AWS. Creo firmemente que la simplicidad lleva a la robustez en el código, y veo la inteligencia artificial como la clave para la próxima fase de la evolución tecnológica."
+      "Mi viaje con la tecnología comenzó temprano, pero fue durante mi graduación en Redes de Computadoras que una clase de programación, con sus códigos básicos para la comunicación entre redes, desmitificó el desarrollo de software para mí. Lo que antes parecía un desafío insuperable, resultó ser un campo fascinante y accesible. Este descubrimiento consolidó mi pasión por la ingeniería de software, la arquitectura de soluciones y el desarrollo de APIs robustas.",
+      "Soy un entusiasta del aprendizaje continuo, manteniéndome actualizado a través de cursos centrados en programación y buscando certificaciones, como las de AWS. Creo firmemente que la simplicidad conduce a la robustez en el código, y veo la inteligencia artificial como la clave para la próxima fase de la evolución tecnológica."
     ],
     experience: [
       {
         role: "Software Engineering Specialist",
         company: "Quod",
         date: "2025 - Presente",
-        desc: "Iniciando un nuevo capítulo como Especialista, enfocado en soluciones innovadoras e integración de tecnologías de punta. Onboarding e inmersión en la cultura y stack tecnológico de la empresa."
+        desc: [
+          "Iniciando un nuevo capítulo como Especialista en Ingeniería de Software, enfocado en soluciones innovadoras.",
+          "Inmersión en la cultura, tecnologías y metodologías de la empresa a través de un proceso de onboarding de excelencia."
+        ],
+        duration: "10 meses"
       },
       {
         role: "Senior Software Engineer",
         company: "PicPay",
         date: "2024 - 2025",
-        desc: "Liderazgo técnico en squads comerciales. Arquitectura de microservicios Event-Driven con Kafka. Infraestructura AWS y CI/CD con Kubernetes/ArgoCD."
+        desc: [
+          "Liderazgo técnico en soluciones backend para clientes individuales usando Java y Spring Boot.",
+          "Diseño de arquitecturas de microservicios y sistemas Event-Driven (Apache Kafka) enfocados en escalabilidad.",
+          "Experiencia con bases de datos relacionales (MySQL, PostgreSQL) y NoSQL (MongoDB).",
+          "Aplicación de patrones como Layered, Hexagonal y Clean Architecture.",
+          "Gestión de infraestructura AWS (EKS, EC2, IAM, S3, RDS) y Kubernetes con CI/CD vía ArgoCD."
+        ],
+        duration: "1 año y 5 meses"
       },
       {
         role: "Full Stack Software Engineer",
         company: "Banco Original",
         date: "2015 - 2023",
-        desc: "Ciclo completo de productos digitales: Banca Móvil (Android/iOS), Banca por Internet (Angular) y Middleware Backend. Desarrollo de soluciones críticas para el sector financiero."
+        desc: [
+          "Actuación en el ciclo completo de desarrollo de productos digitales como Full Stack.",
+          "Desarrollo Móvil (Android/Java, iOS/Swift, Híbrido/Ionic) y Banca por Internet (Angular).",
+          "Backend con IBM Worklight y Rhino-JS.",
+          "Optimización de rendimiento y accesibilidad en soluciones web para millones de usuarios."
+        ],
+        duration: "8 años y 9 meses"
       }
     ],
+    softSkills: ["Proactividad", "Comunicación", "Autogestión", "Organización"],
     projects: {
       impostor: "Un juego de estrategia, farol y deducción para jugar con amigos. ¡Da pistas sutiles, analiza el comportamiento del grupo y ten cuidado de no ser el próximo acusado!",
       finfamily: "FinFamily ayuda a las familias a organizar gastos, planificar el futuro y mantener total transparencia sobre las finanzas del hogar.",
@@ -184,14 +247,14 @@ const translations = {
       finfamilyCategory: "Sistema de Planificación"
     },
     education: [
-      { degree: "Análisis de Sistemas", school: "FIAP", date: "2015-2017" },
+      { degree: "Análisis y Desarrollo de Sistemas", school: "FIAP", date: "2015-2017" },
       { degree: "Redes de Computadoras", school: "Senac", date: "2011-2013" }
     ],
-    languagesList: {
-      pt: "Nativo",
-      en: "Avanzado",
-      es: "Intermedio"
-    },
+    languagesList: [
+      { code: "pt", name: "Portugués", score: 10 },
+      { code: "en", name: "Inglés", score: 3.5 },
+      { code: "es", name: "Español", score: 5.5 }
+    ],
     footer: "Desarrollado con apoyo de la IA Gemini"
   }
 }
@@ -339,7 +402,7 @@ export default function ResumePage() {
             {/* ABOUT */}
             <section>
               <h3 className="text-2xl font-bold text-neutral-900 dark:text-white mb-6 flex items-center gap-3">
-                <span className="text-green-600 dark:text-green-500">#</span> {t.sections.about}
+                <User className="h-6 w-6 text-green-600 dark:text-green-500" /> {t.sections.about}
               </h3>
               <div className="prose prose-neutral dark:prose-invert max-w-none text-neutral-600 dark:text-neutral-400 space-y-4">
                 {t.aboutText.map((paragraph, index) => (
@@ -351,7 +414,7 @@ export default function ResumePage() {
             {/* PROJECTS */}
             <section>
                <h3 className="text-2xl font-bold text-neutral-900 dark:text-white mb-8 flex items-center gap-3">
-                <span className="text-green-600 dark:text-green-500">#</span> {t.sections.projects}
+                <Rocket className="h-6 w-6 text-green-600 dark:text-green-500" /> {t.sections.projects}
               </h3>
               
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -362,6 +425,7 @@ export default function ResumePage() {
                   hoverImage="/projects/impostor-game.gif"
                   href="https://impostor-game.app.purplebit.com.br/"
                   description={t.projects.impostor}
+                  icon={Gamepad2}
                 />
                 <ProjectCard 
                   title="FinFamily"
@@ -370,6 +434,7 @@ export default function ResumePage() {
                   hoverImage="/projects/finances-app.gif"
                   href="https://finances.app.purplebit.com.br/"
                   description={t.projects.finfamily}
+                  icon={Wallet}
                 />
                  <ProjectCard 
                   title="Be The Hero"
@@ -393,7 +458,7 @@ export default function ResumePage() {
              {/* EXPERIENCE */}
             <section className="space-y-8">
               <h3 className="text-2xl font-bold text-neutral-900 dark:text-white mb-6 flex items-center gap-3">
-                <span className="text-green-600 dark:text-green-500">#</span> {t.sections.experience}
+                <Briefcase className="h-6 w-6 text-green-600 dark:text-green-500" /> {t.sections.experience}
               </h3>
               
               <div className="border-l border-neutral-200 dark:border-neutral-800 ml-3 space-y-12">
@@ -403,6 +468,7 @@ export default function ResumePage() {
                     role={exp.role}
                     company={exp.company}
                     date={exp.date}
+                    duration={exp.duration}
                     current={index === 0}
                   >
                     {exp.desc}
@@ -418,7 +484,7 @@ export default function ResumePage() {
           <div className="lg:col-span-4 space-y-10">
             
             {/* SKILLS */}
-            <SidebarBox title={t.sections.techStack}>
+            <SidebarBox title={t.sections.techStack} icon={Terminal}>
               <div className="flex flex-wrap gap-2">
                  {[
                    "Java", "Spring Boot", "AWS", "Kafka",
@@ -433,8 +499,19 @@ export default function ResumePage() {
               </div>
             </SidebarBox>
 
+            {/* SOFT SKILLS */}
+            <SidebarBox title={t.sections.softSkills} icon={Sparkles}>
+              <div className="flex flex-wrap gap-2">
+                 {(t.softSkills || []).map((skill: string) => (
+                   <span key={skill} className="text-sm font-mono text-purple-700 dark:text-purple-400 bg-purple-100 dark:bg-purple-500/10 px-2 py-1 rounded">
+                     {skill}
+                   </span>
+                 ))}
+              </div>
+            </SidebarBox>
+
             {/* EDUCATION */}
-            <SidebarBox title={t.sections.education}>
+            <SidebarBox title={t.sections.education} icon={GraduationCap}>
               <div className="space-y-6">
                 {t.education.map((edu: any, index: number) => (
                   <div key={index}>
@@ -446,16 +523,16 @@ export default function ResumePage() {
             </SidebarBox>
 
              {/* LANGUAGES */}
-            <SidebarBox title={t.sections.languages}>
-               <div className="space-y-3">
-                 <LanguageItem name="Português" level={t.languagesList.pt} />
-                 <LanguageItem name="English" level={t.languagesList.en} />
-                 <LanguageItem name="Español" level={t.languagesList.es} />
+            <SidebarBox title={t.sections.languages} icon={Languages}>
+               <div className="space-y-4">
+                 {(t.languagesList as any[]).map((lang, i) => (
+                   <LanguageItem key={i} name={lang.name} score={lang.score} />
+                 ))}
                </div>
             </SidebarBox>
 
              {/* CONTACT MINI */}
-             <SidebarBox title={t.sections.contact}>
+             <SidebarBox title={t.sections.contact} icon={Mail}>
                 <div className="space-y-4 text-sm">
                   <a href="https://purplebit.com.br" className="flex items-center gap-3 text-neutral-500 dark:text-neutral-400 hover:text-green-600 dark:hover:text-green-500">
                     <Globe className="h-4 w-4" /> purplebit.com.br
@@ -487,11 +564,11 @@ export default function ResumePage() {
 
 // --- SUB COMPONENTS ---
 
-function SidebarBox({ title, children }: { title: string, children: React.ReactNode }) {
+function SidebarBox({ title, icon: Icon, children }: { title: string, icon?: React.ElementType, children: React.ReactNode }) {
   return (
     <div className="p-6 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900/30 shadow-sm dark:shadow-none">
       <h4 className="text-lg font-bold text-neutral-900 dark:text-white mb-6 flex items-center gap-2">
-         <span className="w-1 h-5 bg-green-600 dark:bg-green-500 rounded-full inline-block" />
+         {Icon ? <Icon className="h-5 w-5 text-green-600 dark:text-green-500" /> : <span className="w-1 h-5 bg-green-600 dark:bg-green-500 rounded-full inline-block" />}
          {title}
       </h4>
       {children}
@@ -499,22 +576,31 @@ function SidebarBox({ title, children }: { title: string, children: React.ReactN
   )
 }
 
-function ExperienceItem({ role, company, date, children, current }: any) {
+function ExperienceItem({ role, company, date, duration, children, current }: any) {
   return (
     <div className="relative pl-8 before:absolute before:left-[-5px] before:top-2 before:h-2.5 before:w-2.5 before:rounded-full before:bg-neutral-300 dark:before:bg-neutral-800 hover:before:bg-green-500 before:transition-colors">
        <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between mb-2">
          <h4 className="text-xl font-bold text-neutral-900 dark:text-white">{company}</h4>
-         <span className={`font-mono text-sm ${current ? 'text-green-600 dark:text-green-500' : 'text-neutral-500'}`}>{date}</span>
+         <div className="flex flex-col items-end sm:items-end">
+           <span className={`font-mono text-sm ${current ? 'text-green-600 dark:text-green-500' : 'text-neutral-500'}`}>{date}</span>
+           {duration && <span className="text-xs text-neutral-400 dark:text-neutral-500 font-mono">({duration})</span>}
+         </div>
        </div>
        <div className="text-green-700 dark:text-green-500/80 font-medium mb-3">{role}</div>
        <div className="text-neutral-600 dark:text-neutral-400 text-sm leading-relaxed">
-         {children}
+         {Array.isArray(children) ? (
+            <ul className="list-disc list-outside ml-4 space-y-1">
+              {children.map((item: string, i: number) => (
+                <li key={i}>{item}</li>
+              ))}
+            </ul>
+         ) : children}
        </div>
     </div>
   )
 }
 
-function ProjectCard({ title, category, image, hoverImage, href, description, imageFit = "cover" }: any) {
+function ProjectCard({ title, category, image, hoverImage, href, description, imageFit = "cover", icon: Icon = Code }: any) {
   const Content = (
     <Card className="h-full bg-white dark:bg-neutral-900/30 border-neutral-200 dark:border-neutral-800 hover:border-green-500/50 transition-colors group overflow-hidden flex flex-col shadow-sm dark:shadow-none">
        {image ? (
@@ -544,7 +630,7 @@ function ProjectCard({ title, category, image, hoverImage, href, description, im
 
             {/* Badge Overlay */}
             <div className="absolute top-3 right-3 bg-white/90 dark:bg-neutral-900/80 backdrop-blur-sm border border-neutral-200 dark:border-neutral-700 p-2 rounded-lg text-green-600 dark:text-green-500 shadow-lg group-hover:bg-green-500 group-hover:text-black transition-colors duration-300 z-20">
-               <Code className="h-5 w-5" />
+               <Icon className="h-5 w-5" />
             </div>
          </div>
        ) : (
@@ -571,11 +657,33 @@ function ProjectCard({ title, category, image, hoverImage, href, description, im
   return <div className="block h-full">{Content}</div>
 }
 
-function LanguageItem({ name, level }: any) {
+function LanguageItem({ name, score }: { name: string, score: number }) {
+  // Create an array of 10 items
+  const bars = Array.from({ length: 10 }, (_, i) => i + 1)
+  
   return (
-    <div className="flex justify-between items-center text-sm">
-      <span className="text-neutral-700 dark:text-neutral-300">{name}</span>
-      <span className="text-neutral-500 font-mono text-xs border border-neutral-200 dark:border-neutral-800 px-2 py-0.5 rounded">{level}</span>
+    <div className="mb-2">
+      <div className="flex justify-between items-baseline mb-1">
+         <span className="text-sm font-medium text-neutral-900 dark:text-neutral-200">{name}</span>
+      </div>
+      <div className="flex gap-1 h-2">
+        {bars.map((bar) => {
+          let className = "flex-1 rounded-sm transition-all duration-500 "
+          
+          if (score >= bar) {
+            // Full bar
+             className += "bg-green-600 dark:bg-green-500"
+          } else if (score > bar - 1) {
+             // Half bar (visualized as opacity or partial fill style if we wanted, but sticking to opacity for simplicity or a lighter shade)
+             className += "bg-green-600/50 dark:bg-green-500/50"
+          } else {
+             // Empty bar
+             className += "bg-neutral-200 dark:bg-neutral-800"
+          }
+
+          return <div key={bar} className={className} />
+        })}
+      </div>
     </div>
   )
 }
