@@ -25,7 +25,8 @@ import {
   Terminal,
   Rocket,
   Gamepad2,
-  Wallet
+  Wallet,
+  Coffee
 } from "lucide-react"
 import Image from "next/image"
 
@@ -252,6 +253,7 @@ export default function ResumePage() {
                   image="/projects/algafood-logo.png"
                   href="https://github.com/tiquinhonew/algafood-api"
                   imageFit="contain"
+                  icon={Coffee}
                 />
               </div>
             </section>
@@ -399,7 +401,7 @@ function ExperienceItem({ role, company, date, duration, children, current }: an
             <ul className="space-y-1">
               {children.map((item: string, i: number) => (
                 <li key={i} className="flex gap-2">
-                  <span className="text-green-600 dark:text-green-500 select-none">▸</span>
+                  <span className="text-green-600 dark:text-green-500 select-none text-[10px] mt-[5px]">▸</span>
                   <span>{item}</span>
                 </li>
               ))}
