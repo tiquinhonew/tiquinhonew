@@ -57,12 +57,41 @@ export default function ResumePage() {
         }`}
       >
          <div className="max-w-6xl mx-auto px-6 h-14 flex items-center justify-between">
-            <h3 
+           <h3 
                className="text-base font-bold text-neutral-900 dark:text-white cursor-pointer select-none"
                onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
             >
                Douglas <span className="text-green-600 dark:text-green-500">Moraes</span>
             </h3>
+
+             {/* Desktop Navigation */}
+             <nav className="hidden md:flex items-center gap-8">
+               {[
+                 { label: t.nav.about, id: "about" },
+                 { label: t.nav.projects, id: "projects" },
+                 { label: t.nav.experience, id: "experience" },
+               ].map((link) => (
+                 <button
+                   key={link.id}
+                   onClick={() => {
+                     const el = document.getElementById(link.id);
+                     if (el) {
+                       const offset = 80; // height of sticky header + padding
+                       const elementPosition = el.getBoundingClientRect().top + window.scrollY;
+                       const offsetPosition = elementPosition - offset;
+                       window.scrollTo({
+                         top: offsetPosition,
+                         behavior: "smooth"
+                       });
+                     }
+                   }}
+                   className="text-sm font-medium text-neutral-600 dark:text-neutral-400 hover:text-green-600 dark:hover:text-green-500 transition-colors"
+                 >
+                   {link.label}
+                 </button>
+               ))}
+             </nav>
+
              <div className="flex gap-4 items-center">
                <div className="flex gap-2">
                  {(['pt', 'en', 'es'] as const).map((l) => (
@@ -151,7 +180,7 @@ export default function ResumePage() {
           </div>
 
           {/* Profile Image */}
-          <div className="relative aspect-square lg:aspect-auto lg:h-full w-full max-w-md mx-auto lg:mx-0 rounded-2xl overflow-hidden border border-neutral-800 bg-neutral-900/50">
+          <div className="relative aspect-square lg:aspect-auto lg:h-full w-full max-w-md mx-auto lg:mx-0 rounded-2xl overflow-hidden border border-neutral-800 bg-neutral-900/50 shadow-[0_0_40px_-10px_rgba(22,163,74,0.5)] dark:shadow-[0_0_60px_-15px_rgba(34,197,94,0.6)] ring-1 ring-green-500/30 dark:ring-green-400/30 backdrop-blur-sm">
              <Image 
                src={mounted && resolvedTheme === 'light' ? "/profile-light.png" : "/profile.png"} 
                alt="Douglas Moraes" 
@@ -159,6 +188,8 @@ export default function ResumePage() {
                className="object-cover"
                priority
              />
+             {/* Inner subtle glow to blend edges */}
+             <div className="absolute inset-0 ring-inset ring-1 ring-white/10 dark:ring-white/5 rounded-2xl pointer-events-none" />
           </div>
         </header>
 
@@ -170,7 +201,7 @@ export default function ResumePage() {
           <div className="lg:col-span-8 space-y-16">
             
             {/* ABOUT */}
-            <section>
+            <section id="about" className="scroll-mt-24">
               <h3 className="text-2xl font-bold text-neutral-900 dark:text-white mb-6 flex items-center gap-3">
                 <User className="h-6 w-6 text-green-600 dark:text-green-500" /> {t.sections.about}
               </h3>
@@ -182,7 +213,7 @@ export default function ResumePage() {
             </section>
 
             {/* PROJECTS */}
-            <section>
+            <section id="projects" className="scroll-mt-24">
                <h3 className="text-2xl font-bold text-neutral-900 dark:text-white mb-8 flex items-center gap-3">
                 <Rocket className="h-6 w-6 text-green-600 dark:text-green-500" /> {t.sections.projects}
               </h3>
@@ -226,7 +257,7 @@ export default function ResumePage() {
             </section>
 
              {/* EXPERIENCE */}
-            <section className="space-y-8">
+            <section id="experience" className="space-y-8 scroll-mt-24">
               <h3 className="text-2xl font-bold text-neutral-900 dark:text-white mb-6 flex items-center gap-3">
                 <Briefcase className="h-6 w-6 text-green-600 dark:text-green-500" /> {t.sections.experience}
               </h3>
@@ -348,20 +379,29 @@ function SidebarBox({ title, icon: Icon, children }: { title: string, icon?: Rea
 
 function ExperienceItem({ role, company, date, duration, children, current }: any) {
   return (
-    <div className="relative pl-8 before:absolute before:left-[-5px] before:top-2 before:h-2.5 before:w-2.5 before:rounded-full before:bg-neutral-300 dark:before:bg-neutral-800 hover:before:bg-green-500 before:transition-colors">
+    <div className="relative pl-8 group">
+       {/* Hover Line Highlight with Neon Glow */}
+       <div className="absolute left-[-1px] top-0 bottom-0 w-[2px] bg-green-600 dark:bg-green-500 opacity-0 group-hover:opacity-100 transition-opacity duration-300 shadow-[0_0_15px_rgba(22,163,74,0.6)] dark:shadow-[0_0_20px_rgba(34,197,94,0.8)]" />
+       
+       {/* Dot */}
+       <div className="absolute left-[-5px] top-2 h-2.5 w-2.5 rounded-full bg-neutral-300 dark:bg-neutral-800 group-hover:bg-green-600 dark:group-hover:bg-green-500 transition-colors z-10" />
+
        <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between mb-2">
-         <h4 className="text-xl font-bold text-neutral-900 dark:text-white">{company}</h4>
+         <h4 className="text-xl font-bold text-neutral-900 dark:text-white group-hover:text-green-600 dark:group-hover:text-green-500 transition-colors">{company}</h4>
          <div className="flex flex-col items-end sm:items-end">
-           <span className={`font-mono text-sm ${current ? 'text-green-600 dark:text-green-500' : 'text-neutral-500'}`}>{date}</span>
+           <span className={`font-mono text-sm ${current ? 'text-green-600 dark:text-green-500' : 'text-neutral-500 group-hover:text-green-600/70 dark:group-hover:text-green-500/70 transition-colors'}`}>{date}</span>
            {duration && <span className="text-xs text-neutral-400 dark:text-neutral-500 font-mono">({duration})</span>}
          </div>
        </div>
        <div className="text-green-700 dark:text-green-500/80 font-medium mb-3">{role}</div>
        <div className="text-neutral-600 dark:text-neutral-400 text-sm leading-relaxed">
          {Array.isArray(children) ? (
-            <ul className="list-disc list-outside ml-4 space-y-1">
+            <ul className="space-y-1">
               {children.map((item: string, i: number) => (
-                <li key={i}>{item}</li>
+                <li key={i} className="flex gap-2">
+                  <span className="text-green-600 dark:text-green-500 select-none">▸</span>
+                  <span>{item}</span>
+                </li>
               ))}
             </ul>
          ) : children}

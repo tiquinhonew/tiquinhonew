@@ -13,6 +13,11 @@ export const translations = {
       languages: "Idiomas",
       contact: "Contato"
     },
+    nav: {
+      about: "Sobre",
+      projects: "Projetos",
+      experience: "Experiência"
+    },
     aboutText: [
       "Minha jornada com a tecnologia começou cedo, mas foi durante a graduação em Redes de Computadores que uma aula de programação, com seus códigos básicos para comunicação entre redes, desmistificou o desenvolvimento de software para mim. O que antes parecia um desafio intransponível, revelou-se um campo fascinante e acessível. Essa descoberta consolidou minha paixão por engenharia de software, arquitetura de soluções e o desenvolvimento de APIs robustas.",
       "Sou um entusiasta do aprendizado contínuo, mantendo-me atualizado através de cursos focados em programação e buscando certificações, como as da AWS. Acredito firmemente que a simplicidade leva à robustez no código, e vejo a inteligência artificial como a chave para a próxima fase da evolução tecnológica."
@@ -88,6 +93,11 @@ export const translations = {
       languages: "Languages",
       contact: "Contact"
     },
+    nav: {
+      about: "About",
+      projects: "Projects",
+      experience: "Experience"
+    },
     aboutText: [
       "My journey with technology started early, but it was during my degree in Computer Networks that a programming class, with its basic codes for network communication, demystified software development for me. What once seemed like an insurmountable challenge turned into a fascinating and accessible field. This discovery consolidated my passion for software engineering, solution architecture, and the development of robust APIs.",
       "I am an enthusiast of continuous learning, keeping myself updated through programming-focused courses and pursuing certifications, such as those from AWS. I firmly believe that simplicity leads to robustness in code, and I see artificial intelligence as the key to the next phase of technological evolution."
@@ -162,6 +172,11 @@ export const translations = {
       education: "Educación",
       languages: "Idiomas",
       contact: "Contacto"
+    },
+    nav: {
+      about: "Sobre",
+      projects: "Proyectos",
+      experience: "Experiencia"
     },
     aboutText: [
       "Mi viaje con la tecnología comenzó temprano, pero fue durante mi graduación en Redes de Computadoras que una clase de programación, con sus códigos básicos para la comunicación entre redes, desmitificó el desarrollo de software para mí. Lo que antes parecía un desafío insuperable, resultó ser un campo fascinante y accesible. Este descubrimiento consolidó mi pasión por la ingeniería de software, la arquitectura de soluciones y el desarrollo de APIs robustas.",
