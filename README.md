@@ -1,36 +1,117 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🚀 Douglas Moraes - Portfolio
 
-## Getting Started
+<div align="center">
+  <img src="public/profile.png" alt="Douglas Moraes" width="150" style="border-radius: 50%; border: 3px solid #16a34a;" />
+  <br />
+  <h3>Software Engineering Specialist | Java | Spring Boot | AWS</h3>
+  
+  <p>
+    <a href="https://purplebit.com.br/douglas-moraes">
+      <img src="https://img.shields.io/badge/Live-Demo-16a34a?style=for-the-badge&logo=vercel&logoColor=white" alt="Live Demo" />
+    </a>
+    <a href="https://github.com/tiquinhonew">
+      <img src="https://img.shields.io/badge/GitHub-Profile-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" />
+    </a>
+    <a href="https://www.linkedin.com/in/douglasam">
+      <img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" />
+    </a>
+  </p>
+</div>
 
-First, run the development server:
+---
+
+## 📖 About
+
+This is my personal portfolio website, built to showcase my professional journey, skills, and projects as a **Senior Backend Developer**. 
+
+It features a modern, responsive design and multi-language support (PT, EN, ES), ensuring a premium experience for visitors globally.
+
+### ✨ Key Features
+
+- **🌐 Internationalization (i18n):** Full support for Portuguese, English, and Spanish.
+- **🎨 Dark/Light Mode:** Seamless theme switching with system preference detection.
+- **📱 Fully Responsive:** Optimized for mobile, tablet, and desktop devices.
+- **⚡ High Performance:** Built with Next.js 14 App Router for optimal speed and SEO.
+- **💅 Modern UI:** Styled with TailwindCSS and Lucide Icons for a clean, consistent look.
+
+---
+
+## 🛠️ Tech Stack
+
+<div align="center">
+
+| Core | Styling & UI | Logic & Utilities |
+| :---: | :---: | :---: |
+| <img src="https://img.shields.io/badge/Next.js-black?style=flat-square&logo=next.js&logoColor=white" /> <br/> <img src="https://img.shields.io/badge/React-20232a?style=flat-square&logo=react&logoColor=61dafb" /> | <img src="https://img.shields.io/badge/TailwindCSS-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white" /> <br/> <img src="https://img.shields.io/badge/Lucide_Icons-F7df1e?style=flat-square&logo=lucide&logoColor=black" /> | <img src="https://img.shields.io/badge/TypeScript-007ACC?style=flat-square&logo=typescript&logoColor=white" /> <br/> <img src="https://img.shields.io/badge/Lucide_React-F7df1e?style=flat-square&logo=lucide&logoColor=black" /> |
+
+</div>
+
+---
+
+## 🚀 Getting Started
+
+Follow these steps to run the project locally on your machine.
+
+### Prerequisites
+
+- **Node.js** (v18 or higher)
+- **npm** or **yarn** or **pnpm**
+
+### Installation
+
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/tiquinhonew/portifolio-douglas.git
+   cd portifolio-douglas
+   ```
+
+2. **Install dependencies:**
+   ```bash
+   npm install
+   # or
+   yarn install
+   # or
+   pnpm install
+   ```
+
+3. **Run the development server:**
+   ```bash
+   npm run dev
+   ```
+
+4. **Open your browser:**
+   Navigate to [http://localhost:3000](http://localhost:3000) to see the application.
+
+---
+
+## 📂 Project Structure
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+src/
+├── app/
+│   ├── douglas-moraes/      # Main portfolio route
+│   │   ├── page.tsx         # Portfolio logic and layout
+│   │   └── translations.ts  # i18n Translation data
+│   ├── favicon.ico          # App icon
+│   ├── globals.css          # Global styles (Tailwind)
+│   ├── layout.tsx           # Root layout with metadata
+│   └── page.tsx             # Root redirect (to /douglas-moraes)
+└── components/
+    └── ...                  # Reusable UI components
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 📬 Contact
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Feel free to reach out if you want to collaborate on a project or just say hi!
 
-## Learn More
+- **Email:** [douglas@purplebit.com.br](mailto:douglas@purplebit.com.br)
+- **Website:** [purplebit.com.br](https://purplebit.com.br)
+- **Twitter:** [@douglas4t](https://twitter.com/douglas4t)
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+<div align="center">
+  <sub>Developed with 💚 by Douglas Moraes</sub>
+</div>
