@@ -114,4 +114,9 @@ Feel free to reach out if you want to collaborate on a project or just say hi!
 
 <div align="center">
   <sub>Developed with 💚 by Douglas Moraes</sub>
+  <br />
+  <br />
+  <a href="#">
+    <img src="https://visitor-badge.laobi.icu/badge?page_id=tiquinhonew.tiquinhonew&format=false&left_color=red&right_color=green&left_text=Visitas" alt="Visitor Badge" />
+  </a>
 </div>
