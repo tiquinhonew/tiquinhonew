@@ -86,7 +86,8 @@ export default function ResumePage() {
                        });
                      }
                    }}
-                   className="text-sm font-medium text-neutral-600 dark:text-neutral-400 hover:text-green-600 dark:hover:text-green-500 transition-colors"
+                   className="text-sm font-medium text-neutral-600 dark:text-neutral-400 hover:text-green-600 dark:hover:text-green-500 transition-colors cursor-pointer"
+
                  >
                    {link.label}
                  </button>
@@ -100,7 +101,8 @@ export default function ResumePage() {
                      key={l}
                      onClick={() => setLang(l)}
                      className={`text-xs font-mono uppercase px-2 py-1 rounded transition-colors ${
-                       lang === l ? 'bg-green-600 dark:bg-green-500 text-white dark:text-neutral-950 font-bold' : 'text-neutral-500 hover:text-green-600 dark:hover:text-green-500'
+                       lang === l ? 'bg-green-600 dark:bg-green-500 text-white dark:text-neutral-950 font-bold cursor-default' : 'text-neutral-500 hover:text-green-600 dark:hover:text-green-500 cursor-pointer'
+
                      }`}
                    >
                      {l}
@@ -199,13 +201,18 @@ export default function ResumePage() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
           
           {/* --- LEFT COLUMN (Content) --- */}
-          <div className="lg:col-span-8 space-y-16">
+          <div className="lg:col-span-8">
+
+            <NeonSeparator />
             
             {/* ABOUT */}
-            <section id="about" className="scroll-mt-24">
-              <h3 className="text-2xl font-bold text-neutral-900 dark:text-white mb-6 flex items-center gap-3">
+            <section id="about" className="scroll-mt-24 mb-14">
+                <h3 className="text-2xl font-bold text-neutral-900 dark:text-white mb-1 flex items-center gap-3">
                 <User className="h-6 w-6 text-green-600 dark:text-green-500" /> {t.sections.about}
               </h3>
+              <p className="text-xs text-neutral-500 dark:text-neutral-500 uppercase tracking-widest font-mono mb-6 ml-9 -mt-1">
+                {t.subtitles.about}
+              </p>
               <div className="prose prose-neutral dark:prose-invert max-w-none text-neutral-600 dark:text-neutral-400 space-y-4">
                 {t.aboutText.map((paragraph, index) => (
                   <p key={index}>{paragraph}</p>
@@ -213,11 +220,16 @@ export default function ResumePage() {
               </div>
             </section>
 
+            <NeonSeparator />
+
             {/* PROJECTS */}
-            <section id="projects" className="scroll-mt-24">
-               <h3 className="text-2xl font-bold text-neutral-900 dark:text-white mb-8 flex items-center gap-3">
+            <section id="projects" className="scroll-mt-24 mb-14">
+                 <h3 className="text-2xl font-bold text-neutral-900 dark:text-white mb-1 flex items-center gap-3">
                 <Rocket className="h-6 w-6 text-green-600 dark:text-green-500" /> {t.sections.projects}
               </h3>
+              <p className="text-xs text-neutral-500 dark:text-neutral-500 uppercase tracking-widest font-mono mb-8 ml-9 -mt-1">
+                {t.subtitles.projects}
+              </p>
               
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <ProjectCard 
@@ -245,6 +257,7 @@ export default function ResumePage() {
                   image="/projects/bethehero-logo.svg"
                   href="https://github.com/tiquinhonew/backend-BeTheHero"
                   imageFit="contain"
+                  iconFit="contain"
                 />
                 <ProjectCard 
                   title="AlgaFood API"
@@ -258,11 +271,18 @@ export default function ResumePage() {
               </div>
             </section>
 
+            <NeonSeparator />
+
              {/* EXPERIENCE */}
             <section id="experience" className="space-y-8 scroll-mt-24">
-              <h3 className="text-2xl font-bold text-neutral-900 dark:text-white mb-6 flex items-center gap-3">
-                <Briefcase className="h-6 w-6 text-green-600 dark:text-green-500" /> {t.sections.experience}
-              </h3>
+              <div className="mb-6">
+                 <h3 className="text-2xl font-bold text-neutral-900 dark:text-white mb-1 flex items-center gap-3">
+                   <Briefcase className="h-6 w-6 text-green-600 dark:text-green-500" /> {t.sections.experience}
+                 </h3>
+                 <p className="text-xs text-neutral-500 dark:text-neutral-500 uppercase tracking-widest font-mono ml-9 -mt-1">
+                   {t.subtitles.experience}
+                 </p>
+              </div>
               
               <div className="border-l border-neutral-200 dark:border-neutral-800 ml-3 space-y-12">
                 {t.experience.map((exp: any, index: number) => (
@@ -284,70 +304,87 @@ export default function ResumePage() {
 
 
           {/* --- RIGHT COLUMN (Sidebar) --- */}
-          <div className="lg:col-span-4 space-y-10">
+          <div className="lg:col-span-4">
             
             {/* SKILLS */}
-            <SidebarBox title={t.sections.techStack} icon={Terminal}>
-              <div className="flex flex-wrap gap-2">
-                 {[
-                   "Java", "Spring Boot", "AWS", "Kafka",
-                   "Microservices", "Python", "Javascript",
-                   "PostgreSQL", "MongoDB", "Kubernetes",
-                   "Docker", "CI/CD", "React", "Node.js"
-                 ].map(tech => (
-                   <span key={tech} className="text-sm font-mono text-green-700 dark:text-green-500 bg-green-100 dark:bg-green-500/5 px-2 py-1 rounded">
-                     #{tech}
-                   </span>
-                 ))}
-              </div>
-            </SidebarBox>
+            <div className="mb-8">
+              <NeonSeparator />
+              <SidebarBox title={t.sections.techStack} icon={Terminal}>
+                <div className="flex flex-wrap gap-2">
+                  {[
+                    "Java", "Spring Boot", "AWS", "Kafka",
+                    "Microservices", "Python", "Javascript",
+                    "PostgreSQL", "MongoDB", "Kubernetes",
+                    "Docker", "CI/CD", "React", "Node.js"
+                  ].map(tech => (
+                    <span key={tech} className="text-sm font-mono text-green-700 dark:text-green-500 bg-green-100 dark:bg-green-500/5 px-2 py-1 rounded">
+                      #{tech}
+                    </span>
+                  ))}
+                </div>
+              </SidebarBox>
+            </div>
+
+            <NeonSeparator />
 
             {/* SOFT SKILLS */}
-            <SidebarBox title={t.sections.softSkills} icon={Sparkles}>
-              <div className="flex flex-wrap gap-2">
-                 {(t.softSkills || []).map((skill: string) => (
-                   <span key={skill} className="text-sm font-mono text-purple-700 dark:text-purple-400 bg-purple-100 dark:bg-purple-500/10 px-2 py-1 rounded">
-                     {skill}
-                   </span>
-                 ))}
-              </div>
-            </SidebarBox>
+            <div className="mb-8">
+              <SidebarBox title={t.sections.softSkills} subtitle={t.subtitles.softSkills} icon={Sparkles}>
+                <div className="flex flex-wrap gap-2">
+                  {(t.softSkills || []).map((skill: string) => (
+                    <span key={skill} className="text-sm font-mono text-purple-700 dark:text-purple-400 bg-purple-100 dark:bg-purple-500/10 px-2 py-1 rounded">
+                      {skill}
+                    </span>
+                  ))}
+                </div>
+              </SidebarBox>
+            </div>
+
+            <NeonSeparator />
 
             {/* EDUCATION */}
-            <SidebarBox title={t.sections.education} icon={GraduationCap}>
-              <div className="space-y-6">
-                {t.education.map((edu: any, index: number) => (
-                  <div key={index}>
-                     <h4 className="text-neutral-900 dark:text-white font-medium">{edu.degree}</h4>
-                     <p className="text-sm text-neutral-500 mt-1">{edu.school} • {edu.date}</p>
-                  </div>
-                ))}
-              </div>
-            </SidebarBox>
+            <div className="mb-8">
+              <SidebarBox title={t.sections.education} subtitle={t.subtitles.education} icon={GraduationCap}>
+                <div className="space-y-6">
+                  {t.education.map((edu: any, index: number) => (
+                    <div key={index}>
+                      <h4 className="text-neutral-900 dark:text-white font-medium">{edu.degree}</h4>
+                      <p className="text-sm text-neutral-500 mt-1">{edu.school} • {edu.date}</p>
+                    </div>
+                  ))}
+                </div>
+              </SidebarBox>
+            </div>
+
+            <NeonSeparator />
 
              {/* LANGUAGES */}
-            <SidebarBox title={t.sections.languages} icon={Languages}>
-               <div className="space-y-4">
-                 {(t.languagesList as any[]).map((lang, i) => (
-                   <LanguageItem key={i} name={lang.name} score={lang.score} />
-                 ))}
-               </div>
-            </SidebarBox>
-
-             {/* CONTACT MINI */}
-             <SidebarBox title={t.sections.contact} icon={Mail}>
-                <div className="space-y-4 text-sm">
-                  <a href="https://purplebit.com.br" className="flex items-center gap-3 text-neutral-500 dark:text-neutral-400 hover:text-green-600 dark:hover:text-green-500">
-                    <Globe className="h-4 w-4" /> purplebit.com.br
-                  </a>
-                   <a href="mailto:douglas@purplebit.com.br" className="flex items-center gap-3 text-neutral-500 dark:text-neutral-400 hover:text-green-600 dark:hover:text-green-500">
-                    <Mail className="h-4 w-4" /> douglas@purplebit
-                  </a>
-                   <div className="flex items-center gap-3 text-neutral-500 dark:text-neutral-400">
-                    <Phone className="h-4 w-4" /> (xx) xxxxx-xxxx
+             <div className="mb-8">
+              <SidebarBox title={t.sections.languages} subtitle={t.subtitles.languages} icon={Languages}>
+                  <div className="space-y-4">
+                    {(t.languagesList as any[]).map((lang, i) => (
+                      <LanguageItem key={i} name={lang.name} score={lang.score} />
+                    ))}
                   </div>
-                </div>
-             </SidebarBox>
+              </SidebarBox>
+             </div>
+
+             <NeonSeparator />
+
+              {/* CONTACT MINI */}
+              <SidebarBox title={t.sections.contact} subtitle={t.subtitles.contact} icon={Mail}>
+                 <div className="space-y-4 text-sm">
+                   <a href="https://purplebit.com.br" className="flex items-center gap-3 text-neutral-500 dark:text-neutral-400 hover:text-green-600 dark:hover:text-green-500">
+                     <Globe className="h-4 w-4" /> purplebit.com.br
+                   </a>
+                    <a href="mailto:douglas@purplebit.com.br" className="flex items-center gap-3 text-neutral-500 dark:text-neutral-400 hover:text-green-600 dark:hover:text-green-500">
+                     <Mail className="h-4 w-4" /> douglas@purplebit
+                   </a>
+                    <div className="flex items-center gap-3 text-neutral-500 dark:text-neutral-400">
+                     <Phone className="h-4 w-4" /> (xx) xxxxx-xxxx
+                   </div>
+                 </div>
+              </SidebarBox>
           
           </div>
         </div>
@@ -367,13 +404,24 @@ export default function ResumePage() {
 
 // --- SUB COMPONENTS ---
 
-function SidebarBox({ title, icon: Icon, children }: { title: string, icon?: React.ElementType, children: React.ReactNode }) {
+function NeonSeparator() {
+  return (
+    <div className="h-px w-full bg-gradient-to-r from-transparent via-green-500/30 to-transparent my-10 relative">
+      <div className="absolute top-0 left-1/4 right-1/4 h-full bg-gradient-to-r from-transparent via-green-400/50 to-transparent shadow-[0_0_15px_rgba(34,197,94,0.5)] blur-[1px]" />
+    </div>
+  )
+}
+
+function SidebarBox({ title, subtitle, icon: Icon, children }: { title: string, subtitle?: string, icon?: React.ElementType, children: React.ReactNode }) {
   return (
     <div className="p-6 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900/30 shadow-sm dark:shadow-none">
-      <h4 className="text-lg font-bold text-neutral-900 dark:text-white mb-6 flex items-center gap-2">
-         {Icon ? <Icon className="h-5 w-5 text-green-600 dark:text-green-500" /> : <span className="w-1 h-5 bg-green-600 dark:bg-green-500 rounded-full inline-block" />}
-         {title}
-      </h4>
+      <div className="mb-6">
+        <h4 className="text-lg font-bold text-neutral-900 dark:text-white flex items-center gap-2 mb-0 leading-none">
+           {Icon ? <Icon className="h-5 w-5 text-green-600 dark:text-green-500" /> : <span className="w-1 h-5 bg-green-600 dark:bg-green-500 rounded-full inline-block" />}
+           {title}
+        </h4>
+        {subtitle && <p className="text-[10px] text-neutral-500 dark:text-neutral-500 uppercase tracking-widest font-mono ml-7 mt-1">{subtitle}</p>}
+      </div>
       {children}
     </div>
   )

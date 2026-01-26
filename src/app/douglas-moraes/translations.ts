@@ -13,6 +13,16 @@ export const translations = {
       languages: "Idiomas",
       contact: "Contato"
     },
+    subtitles: {
+      about: "Um pouco da minha história",
+      projects: "Código em Ação",
+      experience: "Minha trajetória profissional",
+      techStack: "Ferramentas que domino",
+      softSkills: "Habilidades comportamentais",
+      education: "Formação acadêmica",
+      languages: "Comunicação global",
+      contact: "Vamos conversar?"
+    },
     nav: {
       about: "Sobre",
       projects: "Projetos",
@@ -93,6 +103,16 @@ export const translations = {
       languages: "Languages",
       contact: "Contact"
     },
+    subtitles: {
+      about: "A bit of my story",
+      projects: "Code in Action",
+      experience: "My professional journey",
+      techStack: "Tools I master",
+      softSkills: "Behavioral skills",
+      education: "Academic background",
+      languages: "Global communication",
+      contact: "Let's talk?"
+    },
     nav: {
       about: "About",
       projects: "Projects",
@@ -172,6 +192,16 @@ export const translations = {
       education: "Educación",
       languages: "Idiomas",
       contact: "Contacto"
+    },
+    subtitles: {
+      about: "Un poco de mi historia",
+      projects: "Código en Acción",
+      experience: "Mi trayectoria profesional",
+      techStack: "Herramientas que domino",
+      softSkills: "Habilidades blandas",
+      education: "Formación académica",
+      languages: "Comunicación global",
+      contact: "¿Hablamos?"
     },
     nav: {
       about: "Sobre",
