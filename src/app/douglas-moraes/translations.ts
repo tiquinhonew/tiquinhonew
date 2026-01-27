@@ -83,11 +83,23 @@ export const translations = {
       { degree: "Redes de Computadores", school: "Senac", date: "2011-2013" }
     ],
     languagesList: [
-      { code: "pt", name: "Português", score: 10 },
-      { code: "en", name: "Inglês", score: 3.5 },
-      { code: "es", name: "Espanhol", score: 5.5 }
+      { code: "pt", name: "Português", score: 8.5 },
+      { code: "en", name: "Inglês", score: 5.5 },
+      { code: "es", name: "Espanhol", score: 6.0 }
     ],
-    footer: "Desenvolvido com apoio da IA Gemini"
+    footer: "Desenvolvido com apoio da IA Gemini",
+    gpg: {
+      button: "Contato seguro (GPG)",
+      title: "Contato Seguro (GPG)",
+      emailLabel: "Email",
+      fingerprintLabel: "Fingerprint",
+      keyIdLabel: "Key ID",
+      publicKeyLabel: "Chave Pública",
+      downloadKey: "Baixar Chave Pública",
+      copy: "Copiar",
+      copied: "Copiado",
+      close: "Fechar"
+    }
   },
   en: {
     role: "Senior Backend Developer",
@@ -173,11 +185,23 @@ export const translations = {
       { degree: "Computer Networks", school: "Senac", date: "2011-2013" }
     ],
     languagesList: [
-      { code: "pt", name: "English", score: 10 },
-      { code: "en", name: "English", score: 3.5 },
-      { code: "es", name: "Spanish", score: 5.5 }
+      { code: "pt", name: "Portuguese", score: 8.5 },
+      { code: "en", name: "English", score: 5.5 },
+      { code: "es", name: "Spanish", score: 6.0 }
     ],
-    footer: "Developed with Gemini AI support"
+    footer: "Developed with Gemini AI support",
+    gpg: {
+      button: "Secure Contact (GPG)",
+      title: "Secure Contact (GPG)",
+      emailLabel: "Email",
+      fingerprintLabel: "Fingerprint",
+      keyIdLabel: "Key ID",
+      publicKeyLabel: "Public Key",
+      downloadKey: "Download Public Key",
+      copy: "Copy",
+      copied: "Copied",
+      close: "Close"
+    }
   },
   es: {
     role: "Desarrollador Backend Senior",
@@ -263,11 +287,23 @@ export const translations = {
       { degree: "Redes de Computadoras", school: "Senac", date: "2011-2013" }
     ],
     languagesList: [
-      { code: "pt", name: "Portugués", score: 10 },
-      { code: "en", name: "Inglés", score: 3.5 },
-      { code: "es", name: "Español", score: 5.5 }
+      { code: "pt", name: "Portugués", score: 8.5 },
+      { code: "en", name: "Inglés", score: 5.5 },
+      { code: "es", name: "Español", score: 6.0 }
     ],
-    footer: "Desarrollado con apoyo de la IA Gemini"
+    footer: "Desarrollado con apoyo de la IA Gemini",
+    gpg: {
+      button: "Contacto Seguro (GPG)",
+      title: "Contacto Seguro (GPG)",
+      emailLabel: "Email",
+      fingerprintLabel: "Fingerprint",
+      keyIdLabel: "Key ID",
+      publicKeyLabel: "Clave Pública",
+      downloadKey: "Descargar Clave Pública",
+      copy: "Copiar",
+      copied: "Copiado",
+      close: "Cerrar"
+    }
   }
 }
 

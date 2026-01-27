@@ -26,7 +26,11 @@ import {
   Rocket,
   Gamepad2,
   Wallet,
-  Coffee
+  Coffee,
+  Lock,
+  X,
+  Copy,
+  Check
 } from "lucide-react"
 import Image from "next/image"
 
@@ -36,6 +40,7 @@ export default function ResumePage() {
   const [lang, setLang] = useState<Language>('pt')
   const [isScrolled, setIsScrolled] = useState(false)
   const [mounted, setMounted] = useState(false)
+  const [isGpgOpen, setIsGpgOpen] = useState(false)
   const { resolvedTheme } = useTheme()
   const t = translations[lang]
 
@@ -185,7 +190,7 @@ export default function ResumePage() {
           {/* Profile Image */}
           <div className="relative aspect-square lg:aspect-auto lg:h-full w-full max-w-md mx-auto lg:mx-0 rounded-2xl overflow-hidden border border-neutral-800 bg-neutral-900/50 shadow-[0_0_40px_-10px_rgba(22,163,74,0.5)] dark:shadow-[0_0_60px_-15px_rgba(34,197,94,0.6)] ring-1 ring-green-500/30 dark:ring-green-400/30 backdrop-blur-sm">
              <Image 
-               src={mounted && resolvedTheme === 'light' ? "/profile-light.png" : "/profile.png"} 
+               src={mounted && resolvedTheme === 'dark' ? "/profile.png" : "/profile-light.png"} 
                alt="Douglas Moraes" 
                fill 
                className="object-cover"
@@ -374,30 +379,42 @@ export default function ResumePage() {
               {/* CONTACT MINI */}
               <SidebarBox title={t.sections.contact} subtitle={t.subtitles.contact} icon={Mail}>
                  <div className="space-y-4 text-sm">
-                   <a href="https://purplebit.com.br" className="flex items-center gap-3 text-neutral-500 dark:text-neutral-400 hover:text-green-600 dark:hover:text-green-500">
+                   <a href="https://purplebit.com.br" className="flex items-center gap-3 text-neutral-500 dark:text-neutral-400 hover:text-green-600 dark:hover:text-green-500 w-fit">
                      <Globe className="h-4 w-4" /> purplebit.com.br
                    </a>
-                    <a href="mailto:douglas@purplebit.com.br" className="flex items-center gap-3 text-neutral-500 dark:text-neutral-400 hover:text-green-600 dark:hover:text-green-500">
-                     <Mail className="h-4 w-4" /> douglas@purplebit
+                    <a href="mailto:douglas@purplebit.com.br" className="flex items-center gap-3 text-neutral-500 dark:text-neutral-400 hover:text-green-600 dark:hover:text-green-500 w-fit">
+                     <Mail className="h-4 w-4" /> douglas@purplebit.com.br
                    </a>
-                    <div className="flex items-center gap-3 text-neutral-500 dark:text-neutral-400">
-                     <Phone className="h-4 w-4" /> (xx) xxxxx-xxxx
-                   </div>
+                    <a href="tel:+5511980622554" className="group flex items-center gap-3 text-neutral-500 dark:text-neutral-400 hover:text-green-600 dark:hover:text-green-500 transition-all w-fit">
+                     <Phone className="h-4 w-4" /> 
+                     <span className="block group-hover:hidden">(11) 98062-xxxx</span>
+                     <span className="hidden group-hover:block">(11) 98062-2554</span>
+                   </a>
+
+                   <button 
+                    onClick={() => setIsGpgOpen(true)}
+                    className="flex items-center gap-3 text-neutral-500 dark:text-neutral-400 hover:text-green-600 dark:hover:text-green-500 transition-colors text-left w-fit cursor-pointer focus:outline-none"
+                   >
+                     <Lock className="h-4 w-4" /> 
+                     <span>{t.gpg.button}</span>
+                   </button>
                  </div>
               </SidebarBox>
-          
+
+              <GpgModal isOpen={isGpgOpen} onClose={() => setIsGpgOpen(false)} t={t} />
+           
           </div>
         </div>
 
-        {/* FOOTER */}
-        <footer className="mt-10 border-t border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900 py-10">
-          <div className="max-w-6xl mx-auto px-6 flex flex-col items-center justify-center gap-1 text-sm text-neutral-500 text-center">
-            <p>© {new Date().getFullYear()} Douglas Moraes. All rights reserved.</p>
-            <p className="text-green-600 dark:text-green-500/80 font-mono text-xs">{t.footer}</p>
-          </div>
-        </footer>
-
       </div>
+
+      {/* FOOTER */}
+      <footer className="mt-10 border-t border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900 py-10 w-full">
+        <div className="max-w-6xl mx-auto px-6 flex flex-col items-center justify-center gap-1 text-sm text-neutral-500 text-center">
+          <p>© {new Date().getFullYear()} Douglas Moraes. All rights reserved.</p>
+          <p className="text-green-600 dark:text-green-500/80 font-mono text-xs">{t.footer}</p>
+        </div>
+      </footer>
     </div>
   )
 }
@@ -569,5 +586,122 @@ function CredlyIcon(props: any) {
     >
       <path d="M64 0C28.7 0 0 28.7 0 64L0 448c0 35.3 28.7 64 64 64l256 0c35.3 0 64-28.7 64-64l0-384c0-35.3-28.7-64-64-64L64 0zm96 320l64 0c44.2 0 80 35.8 80 80c0 8.8-7.2 16-16 16L96 416c-8.8 0-16-7.2-16-16c0-44.2 35.8-80 80-80zm-32-96a64 64 0 1 1 128 0 64 64 0 1 1 -128 0zM144 64l96 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-96 0c-8.8 0-16-7.2-16-16s7.2-16 16-16z" />
     </svg>
+  )
+}
+
+function GpgModal({ isOpen, onClose, t }: { isOpen: boolean; onClose: () => void, t: any }) {
+  const [copied, setCopied] = useState(false)
+  const fingerprint = "CC95 0D77 1159 F4DB 729C 80D7 1631 7A68 1D33 B612"
+
+  useEffect(() => {
+    if (isOpen) {
+      document.body.style.overflow = 'hidden'
+    } else {
+      document.body.style.overflow = 'unset'
+    }
+    return () => { document.body.style.overflow = 'unset' }
+  }, [isOpen])
+
+  // Close on Escape key
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        onClose()
+      }
+    }
+    
+    if (isOpen) {
+      window.addEventListener('keydown', handleKeyDown)
+    }
+    
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown)
+    }
+  }, [isOpen, onClose])
+
+  if (!isOpen) return null
+
+  const handleCopy = () => {
+    navigator.clipboard.writeText(fingerprint.replace(/\s/g, ''))
+    setCopied(true)
+    setTimeout(() => setCopied(false), 2000)
+  }
+
+  return (
+    <div 
+      className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200"
+      onClick={onClose}
+    >
+      <div 
+        className="bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-2xl shadow-2xl max-w-lg w-full overflow-hidden animate-in zoom-in-95 duration-200"
+        onClick={(e) => e.stopPropagation()} 
+      >
+        
+        {/* Header */}
+        <div className="flex items-center justify-between p-6 border-b border-neutral-100 dark:border-neutral-800">
+          <h3 className="text-xl font-bold text-neutral-900 dark:text-white flex items-center gap-2">
+            <Lock className="h-5 w-5 text-green-600 dark:text-green-500" />
+            {t.gpg.title}
+          </h3>
+          <button 
+            onClick={onClose}
+            className="text-neutral-500 hover:text-red-500 transition-colors p-1 rounded-full hover:bg-neutral-100 dark:hover:bg-neutral-800"
+          >
+            <X className="h-5 w-5" />
+          </button>
+        </div>
+
+        {/* Content */}
+        <div className="p-6 space-y-6">
+          
+          <div>
+            <label className="text-xs font-mono uppercase text-neutral-500 dark:text-neutral-400 mb-1 block">{t.gpg.emailLabel}</label>
+            <p className="text-neutral-900 dark:text-white font-medium select-all">douglas@purplebit.com.br</p>
+          </div>
+
+          <div>
+             <div className="flex items-center justify-between mb-1">
+                <label className="text-xs font-mono uppercase text-neutral-500 dark:text-neutral-400 block">{t.gpg.fingerprintLabel}</label>
+                <button 
+                  onClick={handleCopy}
+                  className="flex items-center gap-1 text-[10px] uppercase font-bold tracking-wider text-green-600 dark:text-green-500 hover:underline"
+                >
+                  {copied ? <><Check className="h-3 w-3" /> {t.gpg.copied}</> : <><Copy className="h-3 w-3" /> {t.gpg.copy}</>}
+                </button>
+             </div>
+            <div className="p-3 bg-neutral-100 dark:bg-neutral-950 rounded-lg font-mono text-xs sm:text-sm text-neutral-600 dark:text-neutral-300 break-all border border-neutral-200 dark:border-neutral-800 leading-relaxed">
+              {fingerprint}
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+             <div>
+                <label className="text-xs font-mono uppercase text-neutral-500 dark:text-neutral-400 mb-1 block">{t.gpg.keyIdLabel}</label>
+                <p className="font-mono text-sm text-neutral-900 dark:text-white select-all">0x16317A681D33B612</p>
+             </div>
+             <div>
+                <label className="text-xs font-mono uppercase text-neutral-500 dark:text-neutral-400 mb-1 block">{t.gpg.publicKeyLabel}</label>
+                <a 
+                  href="https://keys.openpgp.org/search?q=douglas%40purplebit.com.br" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="text-sm font-medium text-green-600 dark:text-green-500 hover:underline flex items-center gap-1"
+                >
+                  {t.gpg.downloadKey} <ExternalLink className="h-3 w-3" />
+                </a>
+             </div>
+          </div>
+
+        </div>
+
+        {/* Footer */}
+        <div className="p-4 bg-neutral-50 dark:bg-neutral-900/50 border-t border-neutral-100 dark:border-neutral-800 flex justify-end">
+          <Button onClick={onClose} variant="ghost" className="text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white">
+            {t.gpg.close}
+          </Button>
+        </div>
+
+      </div>
+    </div>
   )
 }
