@@ -98,7 +98,17 @@ export const translations = {
       downloadKey: "Baixar Chave Pública",
       copy: "Copiar",
       copied: "Copiado",
-      close: "Fechar"
+      close: "Fechar",
+      guide: {
+        title: "Como me enviar um e-mail seguro (GPG)",
+        step1: "Baixe minha chave pública clicando em “Baixar Chave Pública”",
+        step1Note: "(arquivo: CC950D771159F4DB729C80D716317A681D33B612.asc)",
+        step2: "Importe a chave pública:",
+        step3: "(Opcional) Confira o fingerprint:",
+        step3Label: "Fingerprint esperado:",
+        step4: "Criptografe sua mensagem:",
+        step5: "Envie o arquivo gerado (mensagem.txt.gpg) por e-mail para"
+      }
     }
   },
   en: {
@@ -200,7 +210,17 @@ export const translations = {
       downloadKey: "Download Public Key",
       copy: "Copy",
       copied: "Copied",
-      close: "Close"
+      close: "Close",
+      guide: {
+        title: "How to send a secure email (GPG)",
+        step1: "Download my public key by clicking “Download Public Key”",
+        step1Note: "(file: CC950D771159F4DB729C80D716317A681D33B612.asc)",
+        step2: "Import the public key:",
+        step3: "(Optional) Check the fingerprint:",
+        step3Label: "Expected fingerprint:",
+        step4: "Encrypt your message:",
+        step5: "Send the generated file (message.txt.gpg) via email to"
+      }
     }
   },
   es: {
@@ -302,7 +322,17 @@ export const translations = {
       downloadKey: "Descargar Clave Pública",
       copy: "Copiar",
       copied: "Copiado",
-      close: "Cerrar"
+      close: "Cerrar",
+      guide: {
+        title: "Cómo enviarme un correo seguro (GPG)",
+        step1: "Descarga mi clave pública haciendo clic en “Descargar Clave Pública”",
+        step1Note: "(archivo: CC950D771159F4DB729C80D716317A681D33B612.asc)",
+        step2: "Importa la clave pública:",
+        step3: "(Opcional) Verifica el fingerprint:",
+        step3Label: "Fingerprint esperado:",
+        step4: "Cifra tu mensaje:",
+        step5: "Envía el archivo generado (mensaje.txt.gpg) por correo electrónico a"
+      }
     }
   }
 }

@@ -652,7 +652,7 @@ function GpgModal({ isOpen, onClose, t }: { isOpen: boolean; onClose: () => void
         </div>
 
         {/* Content */}
-        <div className="p-6 space-y-6">
+        <div className="p-6 space-y-6 overflow-y-auto max-h-[70vh]">
           
           <div>
             <label className="text-xs font-mono uppercase text-neutral-500 dark:text-neutral-400 mb-1 block">{t.gpg.emailLabel}</label>
@@ -692,6 +692,50 @@ function GpgModal({ isOpen, onClose, t }: { isOpen: boolean; onClose: () => void
              </div>
           </div>
 
+          {/* Guide Section */}
+          <div className="pt-6 border-t border-neutral-100 dark:border-neutral-800">
+             <h4 className="font-bold text-neutral-900 dark:text-white mb-4">{t.gpg.guide.title}</h4>
+             
+             <ol className="space-y-4 text-sm text-neutral-600 dark:text-neutral-400 list-decimal list-inside">
+                <li className="space-y-2">
+                   <span>{t.gpg.guide.step1}</span>
+                   <p className="text-xs text-neutral-400 pl-4">{t.gpg.guide.step1Note}</p>
+                </li>
+                
+                <li className="space-y-2">
+                   <span>{t.gpg.guide.step2}</span>
+                   <div className="pl-4">
+                      <CodeSnippet code="gpg --import CC950D771159F4DB729C80D716317A681D33B612.asc" t={t} />
+                   </div>
+                </li>
+
+                <li className="space-y-2">
+                   <span>{t.gpg.guide.step3}</span>
+                    <div className="pl-4 space-y-1">
+                      <CodeSnippet code="gpg --fingerprint douglas@purplebit.com.br" t={t} />
+                      <p className="text-xs mt-1">
+                        <span className="font-bold">{t.gpg.guide.step3Label}</span> <br/>
+                        <span className="font-mono text-[10px] sm:text-xs text-neutral-500">CC95 0D77 1159 F4DB 729C 80D7 1631 7A68 1D33 B612</span>
+                      </p>
+                    </div>
+                </li>
+
+                <li className="space-y-2">
+                   <span>{t.gpg.guide.step4}</span>
+                    <div className="pl-4">
+                      <CodeSnippet code="gpg --encrypt -r douglas@purplebit.com.br mensagem.txt" t={t} />
+                   </div>
+                </li>
+
+                 <li className="space-y-2">
+                   <span>{t.gpg.guide.step5}</span>
+                   <div className="pl-4">
+                      <a href="mailto:douglas@purplebit.com.br" className="text-green-600 dark:text-green-500 hover:underline font-medium">douglas@purplebit.com.br</a>
+                   </div>
+                </li>
+             </ol>
+          </div>
+
         </div>
 
         {/* Footer */}
@@ -702,6 +746,55 @@ function GpgModal({ isOpen, onClose, t }: { isOpen: boolean; onClose: () => void
         </div>
 
       </div>
+    </div>
+  )
+}
+
+function CodeSnippet({ code, t }: { code: string, t: any }) {
+  const [copied, setCopied] = useState(false)
+
+  const handleCopy = async () => {
+    try {
+      if (navigator?.clipboard?.writeText) {
+        await navigator.clipboard.writeText(code)
+        setCopied(true)
+        setTimeout(() => setCopied(false), 2000)
+      } else {
+        // Fallback for non-secure contexts (e.g. mobile testing on HTTP)
+        const textArea = document.createElement("textarea")
+        textArea.value = code
+        textArea.style.position = "fixed"
+        textArea.style.left = "-9999px"
+        document.body.appendChild(textArea)
+        textArea.focus()
+        textArea.select()
+        try {
+          document.execCommand('copy')
+          setCopied(true)
+          setTimeout(() => setCopied(false), 2000)
+        } catch (err) {
+          console.error('Fallback copy failed', err)
+        }
+        document.body.removeChild(textArea)
+      }
+    } catch (err) {
+       console.error('Failed to copy!', err)
+    }
+  }
+
+  return (
+    <div className="relative group">
+       <pre className="block bg-neutral-100 dark:bg-neutral-950 p-3 pr-8 rounded-lg text-xs font-mono select-all overflow-x-auto whitespace-pre-wrap text-neutral-600 dark:text-neutral-300 border border-neutral-200 dark:border-neutral-800 scrollbar-thin scrollbar-thumb-neutral-200 dark:scrollbar-thumb-neutral-800">
+          {code}
+       </pre>
+       <button 
+         onClick={handleCopy}
+         className="absolute top-2 right-2 p-1.5 rounded-md text-neutral-400 hover:text-green-600 dark:hover:text-green-500 hover:bg-white dark:hover:bg-neutral-800 transition-all opacity-0 group-hover:opacity-100 focus:opacity-100"
+         title={t.gpg.copy}
+         aria-label={t.gpg.copy}
+       >
+          {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
+       </button>
     </div>
   )
 }
