@@ -148,7 +148,12 @@ export default function ResumePage() {
           {/* Intro & Socials */}
           <div className="lg:col-span-2 flex flex-col justify-center space-y-6">
             <div>
-              <h2 className="text-green-600 dark:text-green-500 font-mono mb-4 text-sm tracking-wider uppercase">Software Engineer</h2>
+              <h2 
+                onClick={() => alert("🚀 FLUXO AUTOMATIZADO FUNCIONANDO! 🚀\n\nVersão atualizada via Git + Plesk")}
+                className="text-green-600 dark:text-green-500 font-mono mb-4 text-sm tracking-wider uppercase cursor-pointer hover:underline decoration-wavy underline-offset-4"
+              >
+                Software Engineer 🚀
+              </h2>
               <h1 className="text-5xl md:text-7xl font-bold tracking-tight text-neutral-900 dark:text-white mb-6">
                 Hi, I'm <br/>
                 <span className="text-neutral-500 dark:text-neutral-400">Douglas Moraes.</span>
