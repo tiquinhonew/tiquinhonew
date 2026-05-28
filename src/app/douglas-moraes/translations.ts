@@ -1,3 +1,36 @@
+const getDuration = (startYear: number, startMonth: number, lang: 'pt' | 'en' | 'es'): string => {
+  const startDate = new Date(startYear, startMonth - 1);
+  const now = new Date();
+  
+  let months = (now.getFullYear() - startDate.getFullYear()) * 12 - startDate.getMonth() + now.getMonth();
+  
+  if (months <= 0) {
+    return lang === 'pt' ? '1 mês' : lang === 'en' ? '1 month' : '1 mes';
+  }
+
+  const years = Math.floor(months / 12);
+  const remainingMonths = months % 12;
+
+  let result = [];
+  if (years > 0) {
+    if (lang === 'pt') result.push(years === 1 ? '1 ano' : `${years} anos`);
+    else if (lang === 'en') result.push(years === 1 ? '1 year' : `${years} years`);
+    else if (lang === 'es') result.push(years === 1 ? '1 año' : `${years} años`);
+  }
+  if (remainingMonths > 0) {
+    if (lang === 'pt') result.push(remainingMonths === 1 ? '1 mês' : `${remainingMonths} meses`);
+    else if (lang === 'en') result.push(remainingMonths === 1 ? '1 month' : `${remainingMonths} months`);
+    else if (lang === 'es') result.push(remainingMonths === 1 ? '1 mes' : `${remainingMonths} meses`);
+  }
+  
+  if (result.length === 0) {
+     return lang === 'pt' ? '1 mês' : lang === 'en' ? '1 month' : '1 mes';
+  }
+  
+  const separator = lang === 'en' ? ' and ' : (lang === 'es' ? ' y ' : ' e ');
+  return result.join(separator);
+};
+
 export const translations = {
   pt: {
     role: "Senior Backend Developer",
@@ -36,12 +69,12 @@ export const translations = {
       {
         role: "Software Engineering Specialist",
         company: "Quod",
-        date: "2025 - Atual",
+        date: "Abril 2025 - Atual",
         desc: [
           "Iniciando um novo capítulo como Software Engineering Specialist, focado em soluções inovadoras.",
           "Imersão na cultura, tecnologias e metodologias da empresa através de um processo de onboarding de excelência."
         ],
-        duration: "10 meses"
+        duration: getDuration(2025, 4, 'pt')
       },
       {
         role: "Senior Software Engineer",
@@ -148,12 +181,12 @@ export const translations = {
       {
         role: "Software Engineering Specialist",
         company: "Quod",
-        date: "2025 - Present",
+        date: "April 2025 - Present",
         desc: [
           "Starting a new chapter as a Software Engineering Specialist, focused on innovative solutions.",
           "Immersion in the company's culture, technologies, and methodologies through an excellent onboarding process."
         ],
-        duration: "10 months"
+        duration: getDuration(2025, 4, 'en')
       },
       {
         role: "Senior Software Engineer",
@@ -260,12 +293,12 @@ export const translations = {
       {
         role: "Software Engineering Specialist",
         company: "Quod",
-        date: "2025 - Presente",
+        date: "Abril 2025 - Presente",
         desc: [
           "Iniciando un nuevo capítulo como Especialista en Ingeniería de Software, enfocado en soluciones innovadoras.",
           "Inmersión en la cultura, tecnologías y metodologías de la empresa a través de un proceso de onboarding de excelencia."
         ],
-        duration: "10 meses"
+        duration: getDuration(2025, 4, 'es')
       },
       {
         role: "Senior Software Engineer",
