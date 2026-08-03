@@ -3,7 +3,7 @@
 <div align="center">
   <img src="public/profile-circle.png" alt="Douglas Moraes" width="150" />
   <br />
-  <h3>Software Engineering Specialist | Java | Spring Boot | AWS</h3>
+  <h3>Software Engineering | Java | Spring Boot | AWS</h3>
   
   <p>
     <a href="https://ojuara.tech/douglas-moraes">
