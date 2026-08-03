@@ -30,7 +30,8 @@ import {
   Lock,
   X,
   Copy,
-  Check
+  Check,
+  Trophy
 } from "lucide-react"
 import Image from "next/image"
 
@@ -237,6 +238,15 @@ export default function ResumePage() {
               </p>
               
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <ProjectCard 
+                  title="Rachão Pro"
+                  category={t.projects.rachaoCategory}
+                  image="/projects/rachao-logo.jpg"
+                  href="https://rachao.pro/"
+                  description={t.projects.rachao}
+                  imageFit="contain"
+                  icon={Trophy}
+                />
                 <ProjectCard 
                   title="Impostor Game"
                   category={t.projects.impostorCategory}

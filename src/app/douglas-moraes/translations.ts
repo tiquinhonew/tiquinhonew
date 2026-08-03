@@ -115,6 +115,8 @@ export const translations = {
     ],
     softSkills: ["Proatividade", "Comunicação", "Autogerenciamento", "Organização"],
     projects: {
+      rachao: "Plataforma completa para organizar, encontrar e administrar grupos de pelada (futebol). Conta com sorteio equilibrado de times por nível e posição, caixa do grupo, súmula ao vivo e estatísticas individuais dos atletas.",
+      rachaoCategory: "Gestão Esportiva & Analytics",
       impostor: "Um jogo de estratégia, blefe e dedução para jogar com seus amigos. Dê dicas sutis, analise o comportamento do grupo e tome cuidado para não ser o próximo acusado!",
       finfamily: "O FinFamily ajuda famílias a organizarem seus gastos, planejarem o futuro e manterem a transparência total sobre as finanças de casa.",
       bethehero: "Plataforma para conectar ONGs a doadores. Node.js, React e React Native.",
@@ -238,6 +240,8 @@ export const translations = {
     ],
     softSkills: ["Proactivity", "Communication", "Self-Management", "Organization"],
     projects: {
+      rachao: "Complete platform to organize, discover, and manage recreational soccer groups. Features balanced team sorting by skill level and position, group treasury, live match center, and player analytics.",
+      rachaoCategory: "Sports Management & Analytics",
       impostor: "A strategy game of bluff and deduction to play with friends. Give subtle hints, analyze group behavior, and be careful not to be the next accused!",
       finfamily: "FinFamily helps families organize expenses, plan the future, and maintain total transparency over household finances.",
       bethehero: "Platform connecting NGOs to donors. Node.js, React, and React Native.",
@@ -361,6 +365,8 @@ export const translations = {
     ],
     softSkills: ["Proactividad", "Comunicación", "Autogestión", "Organización"],
     projects: {
+      rachao: "Plataforma completa para organizar, encontrar y administrar grupos de fútbol amateur. Cuenta con sorteo equilibrado de equipos por nivel y posición, control de caja, acta en vivo y estadísticas individuales.",
+      rachaoCategory: "Gestión Deportiva & Analítica",
       impostor: "Un juego de estrategia, farol y deducción para jugar con amigos. ¡Da pistas sutiles, analiza el comportamiento del grupo y ten cuidado de no ser el próximo acusado!",
       finfamily: "FinFamily ayuda a las familias a organizar gastos, planificar el futuro y mantener total transparencia sobre las finanzas del hogar.",
       bethehero: "Plataforma para conectar ONGs con donantes. Node.js, React y React Native.",
