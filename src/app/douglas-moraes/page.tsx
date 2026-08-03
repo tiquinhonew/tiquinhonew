@@ -241,10 +241,9 @@ export default function ResumePage() {
                 <ProjectCard 
                   title="Rachão Pro"
                   category={t.projects.rachaoCategory}
-                  image="/projects/rachao-logo.jpg"
+                  image="/projects/rachao-pro.gif"
                   href="https://rachao.pro/"
                   description={t.projects.rachao}
-                  imageFit="contain"
                   icon={Trophy}
                 />
                 <ProjectCard 
