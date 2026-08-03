@@ -67,14 +67,24 @@ export const translations = {
     ],
     experience: [
       {
+        role: "Senior Software Engineer",
+        company: "Itaú",
+        date: "Julho 2026 - Atual",
+        desc: [
+          "Atuação na vertical IAAS (Itaú as a Service), desenvolvendo APIs para soluções de Banking as a Service (BaaS).",
+          "Construção de ecossistema de APIs para permitir que parceiros operem seus próprios serviços bancários sobre a infraestrutura do Itaú."
+        ],
+        duration: getDuration(2026, 7, 'pt')
+      },
+      {
         role: "Software Engineering Specialist",
         company: "Quod",
-        date: "Abril 2025 - Atual",
+        date: "Abril 2025 - Julho 2026",
         desc: [
-          "Iniciando um novo capítulo como Software Engineering Specialist, focado em soluções inovadoras.",
-          "Imersão na cultura, tecnologias e metodologias da empresa através de um processo de onboarding de excelência."
+          "Atuação como Software Engineering Specialist, focado em soluções inovadoras e inteligência de dados.",
+          "Imersão e contribuição na evolução de metodologias e arquitetura backend da empresa."
         ],
-        duration: getDuration(2025, 4, 'pt')
+        duration: "1 ano e 3 meses"
       },
       {
         role: "Senior Software Engineer",
@@ -120,7 +130,7 @@ export const translations = {
       { code: "en", name: "Inglês", score: 5.5 },
       { code: "es", name: "Espanhol", score: 6.0 }
     ],
-    footer: "Desenvolvido com apoio da IA Gemini",
+    footer: "Desenvolvido com apoio da IA",
     gpg: {
       button: "Contato seguro (GPG)",
       title: "Contato Seguro (GPG)",
@@ -179,14 +189,24 @@ export const translations = {
     ],
     experience: [
       {
+        role: "Senior Software Engineer",
+        company: "Itaú",
+        date: "July 2026 - Present",
+        desc: [
+          "Working in the IAAS (Itaú as a Service) vertical, developing APIs for Banking as a Service (BaaS) solutions.",
+          "Building an API ecosystem enabling enterprise partners to operate their own banking services on top of Itaú's infrastructure."
+        ],
+        duration: getDuration(2026, 7, 'en')
+      },
+      {
         role: "Software Engineering Specialist",
         company: "Quod",
-        date: "April 2025 - Present",
+        date: "April 2025 - July 2026",
         desc: [
-          "Starting a new chapter as a Software Engineering Specialist, focused on innovative solutions.",
-          "Immersion in the company's culture, technologies, and methodologies through an excellent onboarding process."
+          "Worked as Software Engineering Specialist, focused on innovative solutions and data intelligence.",
+          "Immersion and contribution to the evolution of the company's methodologies and backend architecture."
         ],
-        duration: getDuration(2025, 4, 'en')
+        duration: "1 year and 3 months"
       },
       {
         role: "Senior Software Engineer",
@@ -232,7 +252,7 @@ export const translations = {
       { code: "en", name: "English", score: 5.5 },
       { code: "es", name: "Spanish", score: 6.0 }
     ],
-    footer: "Developed with Gemini AI support",
+    footer: "Developed with AI support",
     gpg: {
       button: "Secure Contact (GPG)",
       title: "Secure Contact (GPG)",
@@ -291,14 +311,24 @@ export const translations = {
     ],
     experience: [
       {
+        role: "Senior Software Engineer",
+        company: "Itaú",
+        date: "Julio 2026 - Presente",
+        desc: [
+          "Desempeño en la vertical IAAS (Itaú as a Service), desarrollando APIs para soluciones de Banking as a Service (BaaS).",
+          "Construcción de un ecosistema de APIs para permitir que empresas aliadas operen sus propios servicios bancarios sobre la infraestructura de Itaú."
+        ],
+        duration: getDuration(2026, 7, 'es')
+      },
+      {
         role: "Software Engineering Specialist",
         company: "Quod",
-        date: "Abril 2025 - Presente",
+        date: "Abril 2025 - Julio 2026",
         desc: [
-          "Iniciando un nuevo capítulo como Especialista en Ingeniería de Software, enfocado en soluciones innovadoras.",
-          "Inmersión en la cultura, tecnologías y metodologías de la empresa a través de un proceso de onboarding de excelencia."
+          "Desempeño como Especialista en Ingeniería de Software, enfocado en soluciones innovadoras e inteligencia de datos.",
+          "Inmersión y contribución en la evolución de metodologías y arquitectura backend de la empresa."
         ],
-        duration: getDuration(2025, 4, 'es')
+        duration: "1 año y 3 meses"
       },
       {
         role: "Senior Software Engineer",
@@ -340,11 +370,11 @@ export const translations = {
       { degree: "Redes de Computadoras", school: "Senac", date: "2011-2013" }
     ],
     languagesList: [
-      { code: "pt", name: "Portugués", score: 8.5 },
-      { code: "en", name: "Inglés", score: 5.5 },
+      { code: "pt", name: "Português", score: 8.5 },
+      { code: "en", name: "Inglês", score: 5.5 },
       { code: "es", name: "Español", score: 6.0 }
     ],
-    footer: "Desarrollado con apoyo de la IA Gemini",
+    footer: "Desarrollado con apoyo de la IA",
     gpg: {
       button: "Contacto Seguro (GPG)",
       title: "Contacto Seguro (GPG)",
@@ -368,6 +398,6 @@ export const translations = {
       }
     }
   }
-}
+};
 
 export type Language = keyof typeof translations;

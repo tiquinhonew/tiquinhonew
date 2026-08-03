@@ -6,7 +6,7 @@
   <h3>Software Engineering Specialist | Java | Spring Boot | AWS</h3>
   
   <p>
-    <a href="https://purplebit.com.br/douglas-moraes">
+    <a href="https://ojuara.tech/douglas-moraes">
       <img src="https://img.shields.io/badge/Live-Demo-16a34a?style=for-the-badge&logo=vercel&logoColor=white" alt="Live Demo" />
     </a>
     <a href="https://github.com/tiquinhonew">
@@ -106,8 +106,8 @@ src/
 
 Feel free to reach out if you want to collaborate on a project or just say hi!
 
-- **Email:** [douglas@purplebit.com.br](mailto:douglas@purplebit.com.br)
-- **Website:** [purplebit.com.br](https://purplebit.com.br)
+- **Email:** [douglas@ojuara.tech](mailto:douglas@ojuara.tech)
+- **Website:** [ojuara.tech](https://ojuara.tech)
 - **Twitter:** [@douglas4t](https://twitter.com/douglas4t)
 
 ---

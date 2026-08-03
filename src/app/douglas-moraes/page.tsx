@@ -242,7 +242,7 @@ export default function ResumePage() {
                   category={t.projects.impostorCategory}
                   image="/projects/impostor-game.png"
                   hoverImage="/projects/impostor-game.gif"
-                  href="https://impostor-game.app.purplebit.com.br/"
+                  href="https://impostor-game.app.ojuara.tech/"
                   description={t.projects.impostor}
                   icon={Gamepad2}
                 />
@@ -251,7 +251,7 @@ export default function ResumePage() {
                   category={t.projects.finfamilyCategory}
                   image="/projects/finances-app.png"
                   hoverImage="/projects/finances-app.gif"
-                  href="https://finances.app.purplebit.com.br/"
+                  href="https://finances.app.ojuara.tech/"
                   description={t.projects.finfamily}
                   icon={Wallet}
                 />
@@ -379,11 +379,11 @@ export default function ResumePage() {
               {/* CONTACT MINI */}
               <SidebarBox title={t.sections.contact} subtitle={t.subtitles.contact} icon={Mail}>
                  <div className="space-y-4 text-sm">
-                   <a href="https://purplebit.com.br" className="flex items-center gap-3 text-neutral-500 dark:text-neutral-400 hover:text-green-600 dark:hover:text-green-500 w-fit">
-                     <Globe className="h-4 w-4" /> purplebit.com.br
+                   <a href="https://ojuara.tech" className="flex items-center gap-3 text-neutral-500 dark:text-neutral-400 hover:text-green-600 dark:hover:text-green-500 w-fit">
+                     <Globe className="h-4 w-4" /> ojuara.tech
                    </a>
-                    <a href="mailto:douglas@purplebit.com.br" className="flex items-center gap-3 text-neutral-500 dark:text-neutral-400 hover:text-green-600 dark:hover:text-green-500 w-fit">
-                     <Mail className="h-4 w-4" /> douglas@purplebit.com.br
+                    <a href="mailto:douglas@ojuara.tech" className="flex items-center gap-3 text-neutral-500 dark:text-neutral-400 hover:text-green-600 dark:hover:text-green-500 w-fit">
+                     <Mail className="h-4 w-4" /> douglas@ojuara.tech
                    </a>
                     <a href="tel:+5511980622554" className="group flex items-center gap-3 text-neutral-500 dark:text-neutral-400 hover:text-green-600 dark:hover:text-green-500 transition-all w-fit">
                      <Phone className="h-4 w-4" /> 
@@ -656,7 +656,7 @@ function GpgModal({ isOpen, onClose, t }: { isOpen: boolean; onClose: () => void
           
           <div>
             <label className="text-xs font-mono uppercase text-neutral-500 dark:text-neutral-400 mb-1 block">{t.gpg.emailLabel}</label>
-            <p className="text-neutral-900 dark:text-white font-medium select-all">douglas@purplebit.com.br</p>
+            <p className="text-neutral-900 dark:text-white font-medium select-all">douglas@ojuara.tech</p>
           </div>
 
           <div>
@@ -682,7 +682,7 @@ function GpgModal({ isOpen, onClose, t }: { isOpen: boolean; onClose: () => void
              <div>
                 <label className="text-xs font-mono uppercase text-neutral-500 dark:text-neutral-400 mb-1 block">{t.gpg.publicKeyLabel}</label>
                 <a 
-                  href="https://keys.openpgp.org/search?q=douglas%40purplebit.com.br" 
+                  href="https://keys.openpgp.org/search?q=douglas%40ojuara.tech" 
                   target="_blank" 
                   rel="noopener noreferrer"
                   className="text-sm font-medium text-green-600 dark:text-green-500 hover:underline flex items-center gap-1"
@@ -712,7 +712,7 @@ function GpgModal({ isOpen, onClose, t }: { isOpen: boolean; onClose: () => void
                 <li className="space-y-2">
                    <span>{t.gpg.guide.step3}</span>
                     <div className="pl-4 space-y-1">
-                      <CodeSnippet code="gpg --fingerprint douglas@purplebit.com.br" t={t} />
+                      <CodeSnippet code="gpg --fingerprint douglas@ojuara.tech" t={t} />
                       <p className="text-xs mt-1">
                         <span className="font-bold">{t.gpg.guide.step3Label}</span> <br/>
                         <span className="font-mono text-[10px] sm:text-xs text-neutral-500">CC95 0D77 1159 F4DB 729C 80D7 1631 7A68 1D33 B612</span>
@@ -723,14 +723,14 @@ function GpgModal({ isOpen, onClose, t }: { isOpen: boolean; onClose: () => void
                 <li className="space-y-2">
                    <span>{t.gpg.guide.step4}</span>
                     <div className="pl-4">
-                      <CodeSnippet code="gpg --encrypt -r douglas@purplebit.com.br mensagem.txt" t={t} />
+                      <CodeSnippet code="gpg --encrypt -r douglas@ojuara.tech mensagem.txt" t={t} />
                    </div>
                 </li>
 
                  <li className="space-y-2">
                    <span>{t.gpg.guide.step5}</span>
                    <div className="pl-4">
-                      <a href="mailto:douglas@purplebit.com.br" className="text-green-600 dark:text-green-500 hover:underline font-medium">douglas@purplebit.com.br</a>
+                      <a href="mailto:douglas@ojuara.tech" className="text-green-600 dark:text-green-500 hover:underline font-medium">douglas@ojuara.tech</a>
                    </div>
                 </li>
              </ol>

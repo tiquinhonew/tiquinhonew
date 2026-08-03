@@ -14,16 +14,16 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://purplebit.com.br"),
-  title: {
-    default: "Douglas Moraes | Software Engineer",
-    template: "%s | Douglas Moraes",
-  },
-  description: "Senior Backend Developer specialized in building robust APIs, microservices, and scalable architectures with Java, Spring Boot, and AWS.",
+  metadataBase: new URL("https://ojuara.tech"),
+  title: "Douglas Moraes | Senior Backend Developer",
+  description: "Senior Backend Developer especializado em Java, Spring Boot, AWS e arquitetura de microsserviços.",
+  keywords: ["Software Engineer", "Backend Developer", "Java", "Spring Boot", "AWS", "Kafka", "Microservices", "Douglas Moraes"],
+  authors: [{ name: "Douglas Moraes" }],
+  creator: "Douglas Moraes",
   openGraph: {
     title: "Douglas Moraes | Software Engineer",
-    description: "Senior Backend Developer specialized in building robust APIs, microservices, and scalable architectures with Java, Spring Boot, and AWS.",
-    url: "https://purplebit.com.br",
+    description: "Senior Backend Developer especializado em Java, Spring Boot, AWS e arquitetura de microsserviços.",
+    url: "https://ojuara.tech",
     siteName: "Douglas Moraes Portfolio",
     images: [
       {
