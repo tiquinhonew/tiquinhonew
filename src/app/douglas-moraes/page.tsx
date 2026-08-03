@@ -249,8 +249,7 @@ export default function ResumePage() {
                 <ProjectCard 
                   title="Impostor Game"
                   category={t.projects.impostorCategory}
-                  image="/projects/impostor-game.png"
-                  hoverImage="/projects/impostor-game.gif"
+                  image="/projects/impostor-game.gif"
                   href="https://impostor-game.app.ojuara.tech/"
                   description={t.projects.impostor}
                   icon={Gamepad2}
@@ -258,8 +257,7 @@ export default function ResumePage() {
                 <ProjectCard 
                   title="FinFamily"
                   category={t.projects.finfamilyCategory}
-                  image="/projects/finances-app.png"
-                  hoverImage="/projects/finances-app.gif"
+                  image="/projects/finances-app.gif"
                   href="https://finances.app.ojuara.tech/"
                   description={t.projects.finfamily}
                   icon={Wallet}
@@ -496,6 +494,7 @@ function ProjectCard({ title, category, image, hoverImage, href, description, im
               src={image} 
               alt={title} 
               fill 
+              unoptimized={typeof image === "string" && image.endsWith(".gif")}
               className={`transition-transform duration-500 group-hover:scale-110 ${
                 imageFit === "contain" ? "object-contain p-6" : "object-cover"
               }`}
