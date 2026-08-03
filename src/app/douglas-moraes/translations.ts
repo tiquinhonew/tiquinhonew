@@ -81,8 +81,9 @@ export const translations = {
         company: "Quod",
         date: "Abril 2025 - Julho 2026",
         desc: [
-          "Atuação como Software Engineering Specialist, focado em soluções inovadoras e inteligência de dados.",
-          "Imersão e contribuição na evolução de metodologias e arquitetura backend da empresa."
+          "Atuação no time de Antifraude, liderando a modernização e reescrita completa de APIs críticas de alta performance.",
+          "Participação em projeto corporativo para migração de bancos de dados legados para arquiteturas modernas em todos os sistemas.",
+          "Desenvolvimento do 'Fraudômetro' (apresentado na FEBRABAN TECH): painel em tempo real com métricas e segmentações de fraudes a nível nacional."
         ],
         duration: "1 ano e 3 meses"
       },
@@ -203,8 +204,9 @@ export const translations = {
         company: "Quod",
         date: "April 2025 - July 2026",
         desc: [
-          "Worked as Software Engineering Specialist, focused on innovative solutions and data intelligence.",
-          "Immersion and contribution to the evolution of the company's methodologies and backend architecture."
+          "Worked in the Anti-Fraud team, leading the modernization and complete rewrite of critical high-performance APIs.",
+          "Participated in the corporate migration from legacy database solutions to modern data architectures across all systems.",
+          "Developed the 'Fraudometer' (showcased at FEBRABAN TECH): a real-time dashboard tracking national fraud metrics and analytics."
         ],
         duration: "1 year and 3 months"
       },
@@ -325,8 +327,9 @@ export const translations = {
         company: "Quod",
         date: "Abril 2025 - Julio 2026",
         desc: [
-          "Desempeño como Especialista en Ingeniería de Software, enfocado en soluciones innovadoras e inteligencia de datos.",
-          "Inmersión y contribución en la evolución de metodologías y arquitectura backend de la empresa."
+          "Desempeño en el equipo Antifraude, liderando la modernización y reescritura completa de APIs críticas de alto rendimiento.",
+          "Participación en la migración corporativa de bases de datos legadas a soluciones modernas en escala para todos los sistemas.",
+          "Desarrollo del 'Fraudómetro' (presentado en FEBRABAN TECH): panel en tiempo real con métricas y segmentaciones de fraudes a nivel nacional."
         ],
         duration: "1 año y 3 meses"
       },
