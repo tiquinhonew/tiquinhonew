@@ -418,7 +418,7 @@ export default function ResumePage() {
       {/* FOOTER */}
       <footer className="mt-10 border-t border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900 py-10 w-full">
         <div className="max-w-6xl mx-auto px-6 flex flex-col items-center justify-center gap-1 text-sm text-neutral-500 text-center">
-          <p>© {new Date().getFullYear()} Douglas Moraes. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} <a href="https://ojuara.tech/" target="_blank" rel="noopener noreferrer" className="hover:text-green-600 dark:hover:text-green-500 transition-colors font-medium">Ojuara Tech</a>. All rights reserved.</p>
           <p className="text-green-600 dark:text-green-500/80 font-mono text-xs">{t.footer}</p>
         </div>
       </footer>
