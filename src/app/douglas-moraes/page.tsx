@@ -31,7 +31,8 @@ import {
   X,
   Copy,
   Check,
-  Trophy
+  Trophy,
+  Crown
 } from "lucide-react"
 import Image from "next/image"
 
@@ -238,6 +239,14 @@ export default function ResumePage() {
               </p>
               
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <ProjectCard 
+                  title="Coup Online"
+                  category={t.projects.coupCategory}
+                  image="/projects/coup-online.jpg"
+                  href="https://coup.ojuara.tech/"
+                  description={t.projects.coup}
+                  icon={Crown}
+                />
                 <ProjectCard 
                   title="Rachão Pro"
                   category={t.projects.rachaoCategory}

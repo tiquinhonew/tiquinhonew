@@ -115,6 +115,8 @@ export const translations = {
     ],
     softSkills: ["Proatividade", "Comunicação", "Autogerenciamento", "Organização"],
     projects: {
+      coup: "Recriação digital multiplayer do clássico jogo de cartas Coup, fiel às regras oficiais. Conta com lobby ao vivo, salas públicas ou privadas, bots de IA para jogar solo, modo espectador configurável e ranking global.",
+      coupCategory: "Jogo Multiplayer Web",
       rachao: "Plataforma completa para organizar, encontrar e administrar grupos de pelada (futebol). Conta com sorteio equilibrado de times por nível e posição, caixa do grupo, súmula ao vivo e estatísticas individuais dos atletas.",
       rachaoCategory: "Gestão Esportiva & Analytics",
       impostor: "Um jogo de estratégia, blefe e dedução para jogar com seus amigos. Dê dicas sutis, analise o comportamento do grupo e tome cuidado para não ser o próximo acusado!",
@@ -240,6 +242,8 @@ export const translations = {
     ],
     softSkills: ["Proactivity", "Communication", "Self-Management", "Organization"],
     projects: {
+      coup: "Real-time digital multiplayer recreation of the classic Coup card game, faithful to official rules. Features live lobbies, public or private rooms, AI bots for solo play, configurable spectator mode, and a global leaderboard.",
+      coupCategory: "Multiplayer Web Game",
       rachao: "Complete platform to organize, discover, and manage recreational soccer groups. Features balanced team sorting by skill level and position, group treasury, live match center, and player analytics.",
       rachaoCategory: "Sports Management & Analytics",
       impostor: "A strategy game of bluff and deduction to play with friends. Give subtle hints, analyze group behavior, and be careful not to be the next accused!",
@@ -365,6 +369,8 @@ export const translations = {
     ],
     softSkills: ["Proactividad", "Comunicación", "Autogestión", "Organización"],
     projects: {
+      coup: "Recreación digital multijugador del clásico juego de cartas Coup, fiel a las reglas oficiales. Cuenta con salas en vivo, partidas públicas o privadas, bots de IA para jugar solo, modo espectador configurable y ranking global.",
+      coupCategory: "Juego Web Multijugador",
       rachao: "Plataforma completa para organizar, encontrar y administrar grupos de fútbol amateur. Cuenta con sorteo equilibrado de equipos por nivel y posición, control de caja, acta en vivo y estadísticas individuales.",
       rachaoCategory: "Gestión Deportiva & Analítica",
       impostor: "Un juego de estrategia, farol y deducción para jugar con amigos. ¡Da pistas sutiles, analiza el comportamiento del grupo y ten cuidado de no ser el próximo acusado!",
